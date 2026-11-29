@@ -1,36 +1,36 @@
 {
- "intro": "Every engagement starts with a consultation. Pricing is shared there, once Halie knows what you're dressing for.",
- "note": "Prices are set after the consultation and depend on scope. Ask, and Halie will tell you plainly.",
+ "intro": "Styling can take many forms, from a fresh perspective on your existing wardrobe to sourcing a completely new look. Halie recommends services according to your goals, the scope of the work, and your budget.",
+ "note": "Fees are determined by the services required and the scope of each engagement. Your consultation is an opportunity to discuss the options and establish pricing before proceeding.",
  "packages": [
   {
-   "name": "Consultation",
+   "name": "Initial consultation",
    "price": "",
-   "for": "Anyone starting out",
-   "body": "A conversation about how you dress, what is in your closet now, and what you want to change. You leave with a clear plan and a price for the rest."
+   "for": "",
+   "body": "A conversation about your personal style, lifestyle, wardrobe, and the areas in which you’d appreciate some professional guidance."
   },
   {
-   "name": "Color analysis and wardrobe audit",
+   "name": "Wardrobe review & color analysis",
    "price": "",
-   "for": "Rebuilding or refreshing a wardrobe",
-   "body": "Your natural undertones and the colors that complement them, then a piece-by-piece look at what you own. What is working, what can change, and what's missing."
+   "for": "",
+   "body": "An assessment of your existing clothing, complementary colors, outfit combinations, and opportunities to expand or refine your wardrobe."
   },
   {
    "name": "Personal shopping",
    "price": "",
-   "for": "Finding the pieces that bring it together",
-   "body": "Selections from vintage, high street, athletic, and custom, sourced to your plan and your budget. In person, or as a pull sent to you."
+   "for": "",
+   "body": "A selection of clothing and accessories sourced with your preferences, practical needs, and budget in mind. Shopping can take place in person or through individually prepared selections."
   },
   {
-   "name": "Event and photoshoot styling",
+   "name": "Event & photoshoot styling",
    "price": "",
-   "for": "One occasion, done right",
-   "body": "A look for a night out, a wedding, a gala, or a branding shoot. Halie styles the set and the outfit so the photos hold up."
+   "for": "",
+   "body": "Dedicated wardrobe direction for an occasion, special event, or photography session, with consideration for the setting, accessories, and overall presentation."
   },
   {
-   "name": "Seasonal edits and updates",
+   "name": "Seasonal styling & updates",
    "price": "",
-   "for": "Keeping a wardrobe current",
-   "body": "Additional edits when needed, seasonal updates, and guidance on mixing and matching, so the wardrobe keeps up with your life."
+   "for": "",
+   "body": "Additional styling sessions to introduce new pieces, revisit existing combinations, or prepare your wardrobe for the coming season."
   }
  ]
 }

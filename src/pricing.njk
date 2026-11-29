@@ -1,18 +1,19 @@
 ---
 layout: base.njk
 title: Ways to work together
+metaTitle: "Styling Services & Pricing | The Urban Sophisticate Collective"
 permalink: /pricing/
-description: "How to work with Halie Nicole, personal stylist in Cincinnati: consultation, color analysis and wardrobe audit, personal shopping, event and photoshoot styling, and seasonal edits. Pricing is quoted after a consultation."
+description: "Ways to work with Halie Nicole, personal stylist in Cincinnati: an initial consultation, wardrobe review and color analysis, personal shopping, event and photoshoot styling, and seasonal styling."
 ---
-<div class="wrap page-head"><h1>Ways to work together</h1><p class="lede">{{ packages.intro }}</p></div>
+<div class="wrap page-head"><p class="label">Ways to work together</p><h1>Find the right approach for you.</h1><p class="lede">{{ packages.intro }}</p></div>
 <section class="band tight">
   <div class="wrap">
-    <ol class="svc-list wide">
+    <ul class="svc-list wide">
     {%- for p in packages.packages %}
-      <li id="{{ p.name | slugify }}"><div><h2>{{ p.name }}</h2><p class="for">{{ p.for }}</p><p>{{ p.body }}</p><p class="price">{% if p.price %}{{ p.price }}{% else %}Quoted after your consultation{% endif %}</p></div></li>
+      <li id="{{ p.name | slugify }}"><div><h2>{{ p.name }}</h2><p>{{ p.body }}</p>{% if p.price %}<p class="price">{{ p.price }}</p>{% endif %}</div></li>
     {%- endfor %}
-    </ol>
-    <p class="fine">{{ packages.note }}</p>
+    </ul>
+    <div class="pricing-note"><h2>Pricing</h2><p>{{ packages.note }}</p></div>
   </div>
 </section>
 {% include "testimonials.njk" %}

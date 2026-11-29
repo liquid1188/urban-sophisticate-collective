@@ -1,19 +1,21 @@
 ---
 layout: base.njk
-title: Halie Nicole, founder and stylist
+title: Halie Nicole
+metaTitle: "Halie Nicole | Cincinnati Personal Stylist"
 permalink: /about/
-description: "Halie Nicole is the founder and stylist of The Urban Sophisticate Collective, a personal styling and wardrobe consultancy in Cincinnati."
+description: "Meet the founder of The Urban Sophisticate Collective, a Cincinnati-based personal styling and wardrobe consulting practice."
 ---
 <section class="about-head">
   <div class="wrap about-grid">
     <div>
+      <p class="label">Founder &amp; personal stylist</p>
       <h1>Halie Nicole</h1>
-      <p class="role">Founder and stylist</p>
-      <p class="lede">Halie launched The Urban Sophisticate Collective on January 1, 2025, out of a passion for styling and the belief that high street and high fashion pieces can coexist.</p>
+      <p class="lede">Halie Nicole founded The Urban Sophisticate Collective in January 2025, bringing together her enthusiasm for fashion, her experience in front of the camera, and her fascination with the possibilities of an individual wardrobe.</p>
       <div class="prose">
-        <p>She specializes in more than pret-a-porter wardrobing; vintage pieces and custom designs are essential to what she offers. Her styling began years ago, fueled by a passion for fashion and an appreciation for the unconventional, and her knowledge of brands has made her a reliable authority. Modeling is what first sparked her interest in wardrobing, since she styled her own looks on set.</p>
-        <p>She has worked with individuals going through life changes, athletes, and professionals from major industries, and has been collecting vintage and vinyl since 2008.</p>
-        <p>She is a Dalmatian gal and loves her pup, Oakley, named after the neighborhood in Cincinnati. She is a true foodie with a penchant for niche restaurants; ask her about styling and she may also point you to the best dinner in town.</p>
+        <p>Her interest in styling began during her modeling years, when she frequently assembled her own looks for photoshoots. It developed into an appreciation for everything from the construction of a well-made garment to the unexpected charm of an unusual vintage find.</p>
+        <p>Halie’s approach draws freely from contemporary fashion, vintage clothing, designer collections, and custom pieces. She is particularly interested in how seemingly different aesthetics can come together to create something distinctive.</p>
+        <p>Her work has included styling for professionals, athletes, and individuals navigating changes in their lives and wardrobes.</p>
+        <p>Away from fashion, Halie has been collecting vintage pieces and vinyl records since 2008. She’s an enthusiastic explorer of Cincinnati’s restaurant scene and shares her home with Oakley, her Dalmatian, named after the Cincinnati neighborhood.</p>
       </div>
       <p class="actions"><a class="btn" href="/contact/">Work with Halie</a></p>
     </div>
@@ -22,16 +24,18 @@ description: "Halie Nicole is the founder and stylist of The Urban Sophisticate 
 </section>
 <section class="band paper" id="the-name">
   <div class="wrap name">
-    <h2>What an urban sophisticate is</h2>
+    <h2>The urban sophisticate</h2>
     <div class="prose">
-      <p>Not a label, and not a budget. An urban sophisticate is someone who knows their city, has range, and dresses like they mean it. Vintage next to this season's drop, a tailored jacket over sneakers, high street and high fashion in the same look, and the confidence to carry it. They know where to eat, what to hear, and what actually works off the runway.</p>
-      <p>That is who we style, and who we help people become. The collective is the circle around it: clients, vintage dealers, tailors, and the shops we trust in Cincinnati.</p>
+      <p>The urban sophisticate is curious, culturally engaged, and entirely comfortable developing an aesthetic of their own.</p>
+      <p>They might spend Saturday afternoon searching for vintage pieces, wear a tailored jacket with sneakers, or pair something from a recent designer collection with a favorite find from the high street.</p>
+      <p>Their interests extend beyond fashion to music, art, food, architecture, travel, and the character of the city around them. All of those things inevitably find their way into the wardrobe.</p>
+      <p>The Urban Sophisticate Collective grew out of that sensibility.</p>
     </div>
   </div>
 </section>
 <section class="band">
   <div class="wrap">
-    <div class="split-head"><h2>Her own looks</h2><p><a class="textlink" href="/lookbook/">See the lookbook</a></p></div>
+    <div class="split-head"><h2>A glimpse into Halie’s wardrobe</h2><p><a class="btn ghost" href="/lookbook/">Explore the lookbook</a></p></div>
     <div class="strip">
       {%- for s in ["/images/portfolio-throwback.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
       <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>

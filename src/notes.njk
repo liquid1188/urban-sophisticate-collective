@@ -1,20 +1,23 @@
 ---
 layout: base.njk
 title: The Edit
+metaTitle: "The Edit | Fashion, Styling & Commentary"
 permalink: /notes/
-description: "The Edit: style tips, opinions, runway notes, and answers to your questions from Halie Nicole of The Urban Sophisticate Collective."
+description: "The Edit: fashion commentary, styling notes, and favorite discoveries, written and edited by Halie Nicole of The Urban Sophisticate Collective."
 ---
 {%- set lead = notes.notes[0] %}
-<div class="wrap page-head"><h1>The Edit</h1><p class="lede">Fashion tips, trends, opinions, and answers to your questions, from Halie.</p></div>
+<div class="wrap page-head"><h1>The Edit</h1><p class="lede">Fashion commentary, styling notes, favorite discoveries, and a few opinions that might go against the grain.</p><p class="lede-2">Written and edited by Halie Nicole.</p>
+  <div class="cats" role="group" aria-label="Show a category"><button type="button" data-cat="" aria-pressed="true">Everything</button>{% for k in notes.notes | kickers %}<button type="button" data-cat="{{ k }}" aria-pressed="false">{{ k }}</button>{% endfor %}</div>
+</div>
 <section class="band tight">
   <div class="wrap">
-    <a class="feature" href="/notes/{{ lead.slug }}/">
+    <a class="feature" data-kicker="{{ lead.kicker }}" href="/notes/{{ lead.slug }}/">
       {% pic lead.image, "", "(min-width: 900px) 46vw, 100vw", { eager: true } %}
       <span><span class="label">{{ lead.kicker }}</span><strong>{{ lead.title }}</strong><span class="byline">By Halie Nicole</span></span>
     </a>
     <div class="notes">
     {%- for n in notes.notes.slice(1) %}
-      <a class="note-card" href="/notes/{{ n.slug }}/">{% pic n.image, "", "(min-width: 900px) 24vw, 46vw" %}<span class="label">{{ n.kicker }}</span><h2>{{ n.title }}</h2></a>
+      <a class="note-card" data-kicker="{{ n.kicker }}" href="/notes/{{ n.slug }}/">{% pic n.image, "", "(min-width: 900px) 24vw, 46vw" %}<span class="label">{{ n.kicker }}</span><h2>{{ n.title }}</h2></a>
     {%- endfor %}
     </div>
   </div>
@@ -24,7 +27,6 @@ description: "The Edit: style tips, opinions, runway notes, and answers to your 
     <div>
       <h2>{{ site.substackName }}</h2>
       <p class="lede">{{ copy.newsletter.lede }}</p>
-      <p>Styling tips, runway commentary, outfit inspiration, and all things fashion, from Halie on Substack.</p>
       <a class="btn" href="{{ site.substack }}">Read on Substack</a>
     </div>
     {%- if substack.length %}
@@ -46,7 +48,7 @@ description: "The Edit: style tips, opinions, runway notes, and answers to your 
 {%- endif %}
 <section class="band paper">
   <div class="wrap">
-    <div class="split-head"><h2>Who we follow</h2><p>{{ follows.intro }}</p></div>
+    <div class="split-head"><h2>Recommended reading</h2><p>{{ follows.intro }}</p></div>
     <div class="follows">
     {%- for f in follows.follows %}
       <a class="follow" href="{{ f.url }}"><span class="label">@{{ f.handle }}</span><strong>{{ f.name }}</strong><span>{{ f.note }}</span></a>

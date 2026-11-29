@@ -1,14 +1,16 @@
 ---
 layout: base.njk
 permalink: /
-description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nicole brings vintage, designer, and everyday pieces together into a wardrobe that is unmistakably yours."
+metaTitle: "Personal Stylist in Cincinnati | The Urban Sophisticate Collective"
+description: "Personal styling, wardrobe consulting, personal shopping, and occasion styling by Halie Nicole in Cincinnati, Ohio."
 ---
 {%- set heroLook = looks.items | bySrc("/images/halie-column.jpg") %}
 <section class="hero">
   <div class="hero-copy">
+    {% if copy.hero.eyebrow %}<p class="label">{{ copy.hero.eyebrow }}</p>{% endif %}
     <h1>{{ copy.hero.title }}</h1>
     <p class="lede">{{ copy.hero.lede }}</p>
-    <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/services/">{{ copy.hero.secondary }}</a></div>
+    <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/lookbook/">{{ copy.hero.secondary }}</a></div>
   </div>
   <figure class="hero-photo">
     {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer and striped tie, seated on a column with an Hermès bag", "(min-width: 900px) 50vw, 100vw", { eager: true } %}
@@ -18,6 +20,29 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
   </figure>
 </section>
 {% include "trusted.njk" %}
+
+<section class="band intro-home">
+  <div class="wrap name">
+    <h2>{{ copy.intro.title }}</h2>
+    <div class="prose">
+      {% for para in copy.intro.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band paper services-home" id="services">
+  <div class="wrap svc">
+    <div class="svc-head">
+      <h2>{{ copy.servicesPreview.title }}</h2>
+      <a class="btn ghost" href="/services/">{{ copy.servicesPreview.button }}</a>
+    </div>
+    <ul class="svc-list">
+    {%- for p in copy.servicesPreview.items %}
+      <li><div><h3>{{ p.name }}</h3><p>{{ p.text }}</p></div></li>
+    {%- endfor %}
+    </ul>
+  </div>
+</section>
 
 {%- set proof = looks.items | bySrc("/images/green-sweater-bag.jpg") %}
 <section class="philosophy">
@@ -35,33 +60,18 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
   </div>
 </section>
 
-<section class="band services-home" id="services">
-  <div class="wrap svc">
-    <div class="svc-head">
-      <h2>Ways to work with Halie</h2>
-      <p>{{ packages.intro }}</p>
-      <a class="textlink" href="/services/">How the styling experience works</a>
-    </div>
-    <ol class="svc-list">
-    {%- for p in packages.packages %}
-      <li><a href="/pricing/#{{ p.name | slugify }}"><h3>{{ p.name }}</h3><p>{{ p.body }}</p></a></li>
-    {%- endfor %}
-    </ol>
-  </div>
-</section>
-
 <section class="band dark looks-home">
   <div class="wrap">
-    <div class="split-head"><h2>From the lookbook</h2><p>Styled and worn by Halie. Credits under each look.</p></div>
+    <div class="split-head"><h2>{{ copy.lookbookPreview.title }}</h2><p>{{ copy.lookbookPreview.text }}</p></div>
     <div class="trio">
-    {%- for s in ["/images/tosca.jpg", "/images/black-coat-steps.jpg", "/images/houndstooth-valentino.jpg"] %}{% set l = looks.items | bySrc(s) %}{% if l %}{% set c = l.credit | credits %}
+    {%- for s in ["/images/tosca.jpg", "/images/black-coat-steps.jpg", "/images/houndstooth-valentino.jpg"] %}{% set l = looks.items | bySrc(s) %}{% if l %}
       <figure class="t{{ loop.index }}">
         <a href="/lookbook/#{{ l.story }}">{% pic l.src, l.alt, "(min-width: 900px) 33vw, 80vw" %}</a>
-        <figcaption>{% for st in looks.stories %}{% if st.slug == l.story %}<span class="cap-title">{{ st.title }}</span>{% endif %}{% endfor %}{% if c.note %}<span>{{ c.note }}</span>{% endif %}{% if c.items.length %}<span class="cap-credits">{{ c.items.slice(0, 3) | join(". ") }}.</span>{% endif %}</figcaption>
+        <figcaption>{% for st in looks.stories %}{% if st.slug == l.story %}<span class="cap-title">{{ st.title }}</span>{% endif %}{% endfor %}{% if l.note %}<span>{{ l.note }}</span>{% endif %}</figcaption>
       </figure>
     {%- endif %}{% endfor %}
     </div>
-    <p class="more"><a class="btn ghost" href="/lookbook/">See the lookbook</a></p>
+    <p class="more"><a class="btn ghost" href="/lookbook/">{{ copy.lookbookPreview.button }}</a></p>
   </div>
 </section>
 {% include "testimonials.njk" %}
@@ -70,11 +80,9 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
   <div class="wrap meet">
     <figure>{% pic "/images/halie-records.jpg", "Halie in a grey knit in front of shelves of vinyl records", "(min-width: 900px) 34vw, 86vw" %}</figure>
     <div>
-      <h2>Halie Nicole</h2>
-      <p class="role">Founder and stylist</p>
-      <p class="lede">Halie launched The Urban Sophisticate Collective on January 1, 2025, out of a passion for styling and the belief that high street and high fashion pieces can coexist.</p>
-      <p>Modeling is what first sparked her interest in wardrobing, since she styled her own looks on set. She has been collecting vintage and vinyl since 2008, and her knowledge of brands has made her a reliable authority.</p>
-      <div class="actions"><a class="btn ghost" href="/about/">More about Halie</a></div>
+      <h2>{{ copy.founder.title }}</h2>
+      <p class="lede">{{ copy.founder.text }}</p>
+      <div class="actions"><a class="btn ghost" href="/about/">{{ copy.founder.button }}</a></div>
     </div>
   </div>
 </section>
@@ -82,7 +90,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
 {%- set lead = notes.notes[0] %}
 <section class="band paper edit-home" id="edit">
   <div class="wrap">
-    <div class="split-head"><h2>The Edit</h2><p>{{ copy.newsletter.lede }} Opinions, style tips, and answers to your questions, from Halie.</p></div>
+    <div class="split-head"><h2>{{ copy.edit.title }}</h2><p>{{ copy.edit.text }}</p></div>
     <div class="edit-grid">
       <a class="edit-lead" href="/notes/{{ lead.slug }}/">
         {% pic lead.image, "", "(min-width: 900px) 42vw, 100vw" %}
@@ -95,7 +103,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
       {%- endfor %}
       </ul>
     </div>
-    <p class="more"><a class="btn ghost" href="/notes/">Read The Edit</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
+    <p class="more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
   </div>
 </section>
 
@@ -104,7 +112,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nico
     <h2>{{ copy.cta.title }}</h2>
     <div>
       <p>{{ copy.cta.lede }}</p>
-      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a><a class="btn ghost" href="{{ site.instagram }}">Message on Instagram</a></div>
+      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a></div>
     </div>
   </div>
 </section>

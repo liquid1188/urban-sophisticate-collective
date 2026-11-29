@@ -6,8 +6,8 @@ pagination:
   alias: n
 permalink: "/notes/{{ n.slug }}/"
 eleventyComputed:
-  title: "{{ n.title }}"
-  description: "{{ n.kicker }}: {{ n.title }}. From The Edit, by Halie Nicole of The Urban Sophisticate Collective."
+  title: "{{ n.title | safe }}"
+  description: "{{ n.kicker | safe }}: {{ n.title | safe }}. From The Edit, by Halie Nicole of The Urban Sophisticate Collective."
 ---
 <article class="article">
   <div class="wrap article-grid">

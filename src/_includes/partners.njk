@@ -1,12 +1,11 @@
-{#- Only partnerships that have been agreed are shown. Entries marked "proposed" in the editor stay off the site. -#}
-{%- set agreed = partners.partners | confirmed %}
-{%- if agreed.length %}
+{#- Places Halie likes around town. These are favorites, not business partnerships. -#}
+{%- if partners.partners.length %}
 <section class="band paper">
   <div class="wrap">
-    <h2>Partners</h2>
+    <div class="split-head"><h2>Around Cincinnati</h2><p>Cincinnati’s independent shops, cafés, creative businesses, and vintage dealers are part of the world that informs The Urban Sophisticate Collective.</p></div>
     <div class="partners-row">
-    {%- for p in agreed %}
-      <a class="partner" href="{{ p.url or '#' }}">{% if p.image %}{% pic p.image, "", "220px" %}{% endif %}<span>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}<strong>{{ p.name }}</strong>{% endif %}<span>{{ p.detail }}</span></span></a>
+    {%- for p in partners.partners %}
+      <a class="partner" href="{{ p.url or '#' }}">{% if p.image %}{% pic p.image, "", "220px" %}{% endif %}<span><strong>{{ p.name }}</strong><span>{{ p.detail }}</span></span></a>
     {%- endfor %}
     </div>
   </div>

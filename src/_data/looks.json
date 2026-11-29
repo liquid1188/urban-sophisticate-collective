@@ -3,32 +3,38 @@
   {
    "slug": "tailoring",
    "title": "The art of tailoring",
-   "intro": "A navy blazer, a burgundy shirt, and a striped tie, worn with gold jewelry and a structured bag. Menswear proportions, made her own."
+   "intro": "Menswear-inspired silhouettes, structured jackets, expressive accessories, and a particular appreciation for the necktie.",
+   "credit": "January 2025 branding editorial."
   },
   {
    "slug": "high-low",
-   "title": "The high-low edit",
-   "intro": "A houndstooth set from Target carried with a gold Valentino bag. A Banana Republic knit beside a Gucci Jackie. The contrast is the point."
+   "title": "High street, high fashion",
+   "intro": "An exercise in contrasts. Accessible tailoring and everyday knitwear alongside some of fashion’s most recognizable accessories.",
+   "credit": "January 2025 branding editorial."
   },
   {
    "slug": "city",
-   "title": "Out in the city",
-   "intro": "Opera night in pink floral and red heels, a Prada blazer over a Target tee downtown, and pattern on pattern for a Saturday."
+   "title": "Around town",
+   "intro": "Clothes for the city, from evenings at the opera to afternoons spent exploring the neighborhood.",
+   "credit": ""
   },
   {
    "slug": "berlin",
-   "title": "Monochrome, with Berliner taste",
-   "intro": "Head-to-toe black for winter, and a few frames from the Berlin Fashion Week issue."
+   "title": "A study in black",
+   "intro": "Drawing on the darker palettes and distinctive silhouettes associated with Berlin, these looks explore the possibilities of monochromatic dressing.",
+   "credit": ""
   },
   {
    "slug": "off-duty",
    "title": "Off duty",
-   "intro": "Game day, school days, and weekends. Everyday pieces with one thing that makes the outfit."
+   "intro": "Collegiate references, weekend dressing, and the pieces that make their way into everyday rotation.",
+   "credit": ""
   },
   {
    "slug": "archives",
    "title": "From the archives",
-   "intro": "A portfolio throwback from her modeling days, and two from Italy."
+   "intro": "Earlier photographs from Halie’s modeling years and personal travels, tracing some of the experiences that helped shape her approach to styling.",
+   "credit": "From the Italy archives."
   }
  ],
  "items": [
@@ -38,7 +44,8 @@
    "credit": "Blazer Banana Republic · Shirt Target · Jewelry Van Cleef & Arpels · Bag Hermès · Pants Target · Belt Banana Republic · Shoes Gucci · Tie Chanel · Sunglasses Gucci",
    "w": 1206,
    "h": 1509,
-   "story": "tailoring"
+   "story": "tailoring",
+   "note": "A navy blazer, burgundy shirt, and striped Chanel tie, finished with gold jewelry and a structured Hermès bag."
   },
   {
    "src": "/images/halie-sunglasses.jpg",
@@ -46,7 +53,8 @@
    "credit": "From the January 2025 branding shoot. Blazer Banana Republic · Shirt Target · Tie Chanel · Jewelry Van Cleef & Arpels · Sunglasses Gucci",
    "w": 1206,
    "h": 1498,
-   "story": "tailoring"
+   "story": "tailoring",
+   "note": ""
   },
   {
    "src": "/images/halie-lipstick.jpg",
@@ -54,7 +62,8 @@
    "credit": "From the January 2025 branding shoot. Blazer Banana Republic · Shirt Target · Tie Chanel · Jewelry Van Cleef & Arpels · Sunglasses Gucci",
    "w": 1206,
    "h": 1506,
-   "story": "tailoring"
+   "story": "tailoring",
+   "note": ""
   },
   {
    "src": "/images/tie-blazer.jpg",
@@ -62,7 +71,8 @@
    "credit": "From the January 2025 branding shoot. Blazer Banana Republic · Shirt Target · Tie Chanel · Jewelry Van Cleef & Arpels · Sunglasses Gucci",
    "w": 1206,
    "h": 1503,
-   "story": "tailoring"
+   "story": "tailoring",
+   "note": ""
   },
   {
    "src": "/images/tweed-mirror.jpg",
@@ -70,7 +80,8 @@
    "credit": "Blazer Banana Republic · Bag Marc Jacobs",
    "w": 1206,
    "h": 1500,
-   "story": "tailoring"
+   "story": "tailoring",
+   "note": ""
   },
   {
    "src": "/images/houndstooth-valentino.jpg",
@@ -78,7 +89,8 @@
    "credit": "An iconic OOTD, from the January 2025 branding shoot. Matching set Target · Scarf Mulberry Silk · Jewelry Van Cleef & Arpels · Bag Valentino · Shoes Prada",
    "w": 1206,
    "h": 1507,
-   "story": "high-low"
+   "story": "high-low",
+   "note": "Houndstooth and gold. A matching Target ensemble styled with a Valentino bag and Prada shoes."
   },
   {
    "src": "/images/gold-clutch.jpg",
@@ -86,7 +98,8 @@
    "credit": "An iconic OOTD, from the January 2025 branding shoot. Matching set Target · Scarf Mulberry Silk · Jewelry Van Cleef & Arpels · Bag Valentino · Shoes Prada",
    "w": 1206,
    "h": 1505,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/houndstooth-full.jpg",
@@ -94,7 +107,8 @@
    "credit": "An iconic OOTD, from the January 2025 branding shoot. Matching set Target · Scarf Mulberry Silk · Jewelry Van Cleef & Arpels · Bag Valentino · Shoes Prada",
    "w": 1206,
    "h": 1509,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/houndstooth-scarf.jpg",
@@ -102,7 +116,8 @@
    "credit": "An iconic OOTD, from the January 2025 branding shoot. Matching set Target · Scarf Mulberry Silk · Jewelry Van Cleef & Arpels · Bag Valentino · Shoes Prada",
    "w": 1206,
    "h": 1506,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/houndstooth-gold-bag.jpg",
@@ -110,7 +125,8 @@
    "credit": "An iconic OOTD, from the January 2025 branding shoot. Matching set Target · Scarf Mulberry Silk · Jewelry Van Cleef & Arpels · Bag Valentino · Shoes Prada",
    "w": 1206,
    "h": 1507,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/green-sweater-bag.jpg",
@@ -118,23 +134,26 @@
    "credit": "Sweater Banana Republic · Pants J.Crew · Bag and shoes Gucci · Jewelry Van Cleef & Arpels",
    "w": 1206,
    "h": 1502,
-   "story": "high-low"
+   "story": "high-low",
+   "note": "An everyday knit from Banana Republic, worn with Gucci accessories."
   },
   {
    "src": "/images/green-sweater-close.jpg",
    "alt": "Green knit, gold jewelry, tortoiseshell sunglasses",
-   "credit": "From the January 2025 branding shoot",
+   "credit": "",
    "w": 1206,
    "h": 1507,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/bag-overhead.jpg",
    "alt": "Cream Gucci bag held overhead in a green knit",
-   "credit": "From the January 2025 branding shoot",
+   "credit": "",
    "w": 1206,
    "h": 1503,
-   "story": "high-low"
+   "story": "high-low",
+   "note": ""
   },
   {
    "src": "/images/tosca.jpg",
@@ -142,7 +161,8 @@
    "credit": "A night out with Cincinnati Opera for the opening of Tosca",
    "w": 1199,
    "h": 1580,
-   "story": "city"
+   "story": "city",
+   "note": "An evening at Cincinnati Opera for the opening of Tosca."
   },
   {
    "src": "/images/downtown-vintage.jpg",
@@ -150,7 +170,8 @@
    "credit": "Downtown Vintage Vibe. Sunglasses Miu Miu · Blazer Prada · Top Target · Jewelry Van Cleef & Arpels · Watch Cartier · Denim Levi's · Bag Ferragamo · Belt and loafers Banana Republic",
    "w": 1206,
    "h": 1600,
-   "story": "city"
+   "story": "city",
+   "note": "Downtown dressing in a Prada blazer, everyday denim, and Ferragamo accessories."
   },
   {
    "src": "/images/saturday-ootd.jpg",
@@ -158,7 +179,8 @@
    "credit": "Jacket Target · Wool scarf Burberry · Turtleneck J.Crew · Denim Banana Republic · Loafers Gucci · Bag YSL · Sunglasses Celine",
    "w": 1206,
    "h": 1506,
-   "story": "city"
+   "story": "city",
+   "note": "A Saturday study in mixed patterns, layered textures, and familiar favorites."
   },
   {
    "src": "/images/night-street.jpg",
@@ -166,7 +188,8 @@
    "credit": "A night out in the neighborhood. Plaid blazer, sweater over the shoulders, wide-leg trousers",
    "w": 1206,
    "h": 1502,
-   "story": "city"
+   "story": "city",
+   "note": "A neighborhood evening in plaid tailoring, wide-leg trousers, and layered knitwear."
   },
   {
    "src": "/images/black-coat-steps.jpg",
@@ -174,7 +197,8 @@
    "credit": "Monochromatic Prada, with Berliner taste. Coat, hat, sunglasses, shoes Prada · Crushed velvet jacket and denim dress Target · Rings Cartier · Earrings Bottega Veneta",
    "w": 1206,
    "h": 1506,
-   "story": "berlin"
+   "story": "berlin",
+   "note": "Prada outerwear and accessories, textured layers, Cartier rings, and Bottega Veneta earrings."
   },
   {
    "src": "/images/black-coat-full.jpg",
@@ -182,7 +206,8 @@
    "credit": "Monochromatic Prada, with Berliner taste. Coat, hat, sunglasses, shoes Prada · Crushed velvet jacket and denim dress Target · Rings Cartier · Earrings Bottega Veneta",
    "w": 1206,
    "h": 1505,
-   "story": "berlin"
+   "story": "berlin",
+   "note": ""
   },
   {
    "src": "/images/beanie-sunglasses.jpg",
@@ -190,7 +215,8 @@
    "credit": "Monochromatic Prada, with Berliner taste. Coat, hat, sunglasses, shoes Prada · Crushed velvet jacket and denim dress Target · Rings Cartier · Earrings Bottega Veneta",
    "w": 1206,
    "h": 1506,
-   "story": "berlin"
+   "story": "berlin",
+   "note": ""
   },
   {
    "src": "/images/black-coat-crouch.jpg",
@@ -198,7 +224,8 @@
    "credit": "Monochromatic Prada, with Berliner taste. Coat, hat, sunglasses, shoes Prada · Crushed velvet jacket and denim dress Target · Rings Cartier · Earrings Bottega Veneta",
    "w": 1206,
    "h": 1500,
-   "story": "berlin"
+   "story": "berlin",
+   "note": ""
   },
   {
    "src": "/images/berlin-bw.jpg",
@@ -206,7 +233,8 @@
    "credit": "The Berlin Fashion Week issue",
    "w": 1206,
    "h": 1507,
-   "story": "berlin"
+   "story": "berlin",
+   "note": "From the Berlin Fashion Week edition."
   },
   {
    "src": "/images/notre-dame.jpg",
@@ -214,7 +242,8 @@
    "credit": "Game day at Notre Dame. Corduroy blazer, Polo Bear sweater, wide-leg denim, loafers",
    "w": 1206,
    "h": 1506,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": "Game day at Notre Dame in corduroy tailoring, a Polo Bear sweater, and wide-leg denim."
   },
   {
    "src": "/images/school-ootd.jpg",
@@ -222,7 +251,8 @@
    "credit": "OOTD, school edition",
    "w": 1206,
    "h": 1500,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": "A collegiate take on everyday dressing."
   },
   {
    "src": "/images/sweater-vest-mirror.jpg",
@@ -230,7 +260,8 @@
    "credit": "Weekend uniform",
    "w": 1206,
    "h": 1500,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": "The weekend uniform."
   },
   {
    "src": "/images/spring-culottes.jpg",
@@ -238,7 +269,8 @@
    "credit": "Spring things and the Alaïa flats",
    "w": 1206,
    "h": 1499,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": "A spring wardrobe featuring Alaïa flats."
   },
   {
    "src": "/images/spring-culottes-selfie.jpg",
@@ -246,7 +278,8 @@
    "credit": "Spring things",
    "w": 1206,
    "h": 1507,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": ""
   },
   {
    "src": "/images/spring-flats.jpg",
@@ -254,7 +287,8 @@
    "credit": "The Alaïa flats",
    "w": 1206,
    "h": 1506,
-   "story": "off-duty"
+   "story": "off-duty",
+   "note": ""
   },
   {
    "src": "/images/yellow-dress-italy.jpg",
@@ -262,7 +296,8 @@
    "credit": "Headscarf Loft · Sunglasses Ray-Ban · Vintage pearls · Dress PopSugar · Shoes and bag Mango, bought in Trevi",
    "w": 1206,
    "h": 901,
-   "story": "archives"
+   "story": "archives",
+   "note": "An afternoon in Italy."
   },
   {
    "src": "/images/portfolio-throwback.jpg",
@@ -270,7 +305,8 @@
    "credit": "A portfolio throwback. Modeling is what sparked her interest in wardrobing",
    "w": 1206,
    "h": 1507,
-   "story": "archives"
+   "story": "archives",
+   "note": "From Halie’s modeling portfolio."
   },
   {
    "src": "/images/red-sweater-cafe.jpg",
@@ -278,7 +314,8 @@
    "credit": "Tiramisu, but make it chic. From the Italy archives",
    "w": 1206,
    "h": 1509,
-   "story": "archives"
+   "story": "archives",
+   "note": "Tiramisu and a little Italian glamour."
   }
  ]
 }

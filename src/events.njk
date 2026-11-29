@@ -1,30 +1,36 @@
 ---
 layout: base.njk
-title: Event and photoshoot styling in Cincinnati
+title: Event and photoshoot styling
+metaTitle: "Event & Photoshoot Styling | Cincinnati"
 permalink: /events/
-description: "Personal styling for a specific occasion, photoshoot, or event, from Halie Nicole of The Urban Sophisticate Collective in Cincinnati."
+description: "Styling for occasions and photography from Halie Nicole of The Urban Sophisticate Collective in Cincinnati: evenings out, weddings, galas, branding shoots, and portraits."
 ---
-<div class="wrap page-head"><h1>Events and photoshoots</h1><p class="lede">Looking for personal styling for a specific occasion, photoshoot, or event? That is where Halie started.</p></div>
+<div class="wrap page-head"><p class="label">Occasion &amp; editorial styling</p><h1>Dress for the occasion.</h1>
+  <p class="lede">A memorable evening, an important celebration, or a professional photoshoot deserves an outfit that feels right for both the occasion and the person wearing it.</p>
+  <p class="lede-2">Halie offers dedicated styling for events and photography, bringing together clothing, accessories, color, and the character of the setting.</p>
+</div>
 <section class="band tight">
   <div class="wrap two-col top">
-    <figure>{% pic "/images/tosca.jpg", "Halie in a pink floral midi dress and red heels on the steps of Cincinnati Opera", "(min-width: 900px) 42vw, 100vw" %}<figcaption>A night out with Cincinnati Opera for the opening of Tosca.</figcaption></figure>
+    <figure>{% pic "/images/tosca.jpg", "Halie in a pink floral midi dress and red heels on the steps of Cincinnati Opera", "(min-width: 900px) 42vw, 100vw" %}<figcaption>An evening at Cincinnati Opera for the opening of Tosca.</figcaption></figure>
     <div class="prose">
-      <h2>A night out</h2>
-      <p>Opera openings, galas, weddings, a dinner that matters. One look, sourced and fitted, with the shoes and the bag decided before the night. Halie's own night out for the opening of Tosca with Cincinnati Opera, in pink floral and red heels, is the kind of thing she means.</p>
-      <h2>Branding shoots and photoshoots</h2>
-      <p>When you go to a styled shoot, branding shoot, or event with heavy imagery in the background, wear solid colors. That is the first of many calls Halie makes for you. For her own branding shoot she arranged the sets and curated each outfit to reflect the season, and she does the same for clients: outfit, backdrop, and how the two read on camera.</p>
-      <p>Modeling is where her interest in wardrobing began, since she styled her own looks on set. She knows what photographs.</p>
-      <p class="actions"><a class="btn" href="/contact/">Ask about event styling</a></p>
+      <h2>An evening out</h2>
+      <p>Opera openings, weddings, galas, cocktail parties, and the dinner you’ve been looking forward to all month.</p>
+      <p>Halie helps source and assemble a complete look suited to the occasion, with careful consideration of the details that bring it together.</p>
+      <h2>In front of the camera</h2>
+      <p>Drawing on her background in modeling, Halie approaches photoshoot styling with an understanding of how clothing, proportion, texture, and color translate on camera.</p>
+      <p>For professional branding, editorial photography, or personal portraits, wardrobe choices are considered alongside the backdrop, setting, and creative direction of the shoot.</p>
+      <p class="actions"><a class="btn" href="/contact/">Discuss your occasion</a></p>
     </div>
   </div>
 </section>
 <section class="band paper">
   <div class="wrap">
-    <div class="split-head"><h2>From the branding shoot</h2><p>January 2025. Sets arranged and outfits styled by Halie.</p></div>
+    <div class="split-head"><h2>From behind the scenes</h2><p>Selected photographs from Halie’s own styling and branding projects.</p></div>
     <div class="strip">
       {%- for s in ["/images/gold-clutch.jpg", "/images/halie-sunglasses.jpg", "/images/bag-overhead.jpg", "/images/houndstooth-full.jpg"] %}{% set l = looks.items | bySrc(s) %}
       <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>
       {%- endfor %}
     </div>
+    <p class="more"><a class="btn ghost" href="/lookbook/">Explore the lookbook</a></p>
   </div>
 </section>

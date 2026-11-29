@@ -43,3 +43,14 @@
   const k = "uscDesktopView", t = document.getElementById("viewToggle");
   if (t) { try { if (localStorage.getItem(k) === "1") t.textContent = "View mobile version"; } catch {} t.addEventListener("click", () => { try { localStorage.setItem(k, localStorage.getItem(k) === "1" ? "0" : "1"); } catch {} location.reload(); }); }
 })();
+
+// The Edit: show one category at a time
+(() => {
+  const bar = document.querySelector(".cats"); if (!bar) return;
+  const cards = [...document.querySelectorAll("[data-kicker]")];
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-cat]"); if (!b) return;
+    bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cards.forEach((c) => { c.hidden = !!b.dataset.cat && c.dataset.kicker !== b.dataset.cat; });
+  });
+})();

@@ -66,16 +66,51 @@ collections:
             label: Homepage hero
             widget: object
             fields:
+              - { name: eyebrow, label: Small line above the headline, required: false }
               - { name: title, label: Headline }
               - { name: lede, label: Intro paragraph, widget: text }
               - { name: primary, label: Main button text }
               - { name: secondary, label: Second button text }
+          - name: intro
+            label: Homepage introduction
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: body, label: "Paragraphs (leave a blank line between them)", widget: text }
+          - name: servicesPreview
+            label: Homepage services preview
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: button, label: Button text }
+              - { name: items, label: Services, widget: list, fields: [ { name: name, label: Name }, { name: text, label: Text, widget: text } ] }
           - name: philosophy
             label: Homepage philosophy
             widget: object
             fields:
               - { name: title, label: Statement }
               - { name: body, label: "Paragraphs (leave a blank line between them)", widget: text }
+          - name: lookbookPreview
+            label: Homepage lookbook preview
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button text }
+          - name: founder
+            label: Homepage founder preview
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button text }
+          - name: edit
+            label: Homepage Edit preview
+            widget: object
+            fields:
+              - { name: title, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button text }
           - name: cta
             label: Bottom "Ready when you are" band (every page)
             widget: object
@@ -93,7 +128,8 @@ collections:
             label: Footer
             widget: object
             fields:
-              - { name: tagline, label: Tagline (shown before the city) }
+              - { name: tagline, label: Footer description }
+              - { name: location, label: "Place line (e.g. Cincinnati, Ohio · By appointment)" }
               - { name: appointment, label: Text after the city (e.g. "by appointment.") }
               - { name: newsletterHeading, label: Newsletter heading }
               - { name: newsletterBlurb, label: Newsletter blurb, widget: text }
@@ -101,8 +137,8 @@ collections:
         label: Lookbook
         file: src/_data/looks.json
         fields:
-          - { name: stories, label: Stories (the groups the lookbook is arranged in), widget: list, fields: [ { name: slug, label: Short name (lowercase, no spaces) }, { name: title, label: Title }, { name: intro, label: Introduction, widget: text } ] }
-          - { name: items, label: Looks, widget: list, fields: [ { name: src, label: Photo, widget: image }, { name: alt, label: Alt text (describe the outfit) }, { name: credit, label: "Caption (a remark, then credits separated by · )" }, { name: story, label: "Story (the short name of one of the stories above)" }, { name: w, label: Width in pixels, widget: number, required: false }, { name: h, label: Height in pixels, widget: number, required: false } ] }
+          - { name: stories, label: Stories (the groups the lookbook is arranged in), widget: list, fields: [ { name: slug, label: Short name (lowercase, no spaces) }, { name: title, label: Title }, { name: intro, label: Introduction, widget: text }, { name: credit, label: "Credit line under the story (optional)", required: false } ] }
+          - { name: items, label: Looks, widget: list, fields: [ { name: src, label: Photo, widget: image }, { name: alt, label: Alt text (describe the outfit) }, { name: note, label: "Editorial caption (optional)", required: false }, { name: credit, label: "Garment credits, separated by · " }, { name: story, label: "Story (the short name of one of the stories above)" }, { name: w, label: Width in pixels, widget: number, required: false }, { name: h, label: Height in pixels, widget: number, required: false } ] }
       - name: reels
         label: Reels
         file: src/_data/reels.json

@@ -1,36 +1,53 @@
 ---
 layout: base.njk
 title: Lookbook
+metaTitle: "Lookbook | Halie Nicole & The Urban Sophisticate Collective"
 permalink: /lookbook/
-description: "The lookbook of The Urban Sophisticate Collective: looks styled and worn by Halie Nicole, with credits. Vintage, high street, and designer pieces together."
+description: "Explore Halie Nicole’s personal style through vintage fashion, contemporary designers, tailoring, and everyday wardrobe favorites."
 ---
-<div class="wrap page-head"><h1>Lookbook</h1><p class="lede">Styled and worn by Halie. Vintage, high street, and custom, put together the way we'd do it for you. Credits under each look.</p>
+<div class="wrap page-head"><h1>Lookbook</h1>
+  <p class="lede">A selection from Halie Nicole’s personal wardrobe, spanning tailored classics, vintage finds, contemporary designers, and unexpected high-street favorites.</p>
+  <p class="lede-2">Photographed across everyday life, special occasions, and styling projects.</p>
   <nav class="story-nav" aria-label="Stories">{% for s in looks.stories %}{% if (looks.items | inStory(s.slug)).length %}<a href="#{{ s.slug }}">{{ s.title }}</a>{% endif %}{% endfor %}</nav>
 </div>
-{%- for s in looks.stories %}{% set group = looks.items | inStory(s.slug) %}{% if group.length %}
-<section class="story{% if loop.index is even %} alt{% endif %}" id="{{ s.slug }}">
+{%- set n = 0 %}
+{%- for s in looks.stories %}{% set group = looks.items | inStory(s.slug) | outfits %}{% if group.length %}{% set n = n + 1 %}
+<section class="story{% if n is even %} alt{% endif %}" id="{{ s.slug }}">
   <div class="wrap">
-    <header class="story-head"><h2>{{ s.title }}</h2><p>{{ s.intro }}</p></header>
+    <header class="story-head"><h2><span class="story-num">{{ "0" if n < 10 }}{{ n }}</span> {{ s.title }}</h2><p>{{ s.intro }}</p></header>
     <div class="story-grid n{{ group.length }}">
     {%- for l in group %}{% set c = l.credit | credits %}
       <figure{% if l.w > l.h %} class="wide"{% endif %}>
         <a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) " + ("48vw" if loop.first else "30vw") + ", 92vw" %}</a>
-        <figcaption>{% if c.note %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
+        <figcaption>{% if l.note %}<span class="cap-note">{{ l.note }}</span>{% elif c.note and not c.items.length %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if l.showCredits and c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
       </figure>
     {%- endfor %}
     </div>
+    {% if s.credit %}<p class="story-credit">{{ s.credit }}</p>{% endif %}
   </div>
 </section>
 {%- endif %}{% endfor %}
-{%- set loose = looks.items | inStory(undefined) %}{% if loose.length %}
+{%- set loose = looks.items | inStory(undefined) | outfits %}{% if loose.length %}
 <section class="story">
   <div class="wrap">
     <header class="story-head"><h2>More looks</h2></header>
     <div class="story-grid n6">
     {%- for l in loose %}{% set c = l.credit | credits %}
-      <figure><a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) 30vw, 92vw" %}</a><figcaption>{% if c.note %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption></figure>
+      <figure{% if l.w > l.h %} class="wide"{% endif %}>
+        <a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) 30vw, 92vw" %}</a>
+        <figcaption>{% if l.note %}<span class="cap-note">{{ l.note }}</span>{% elif c.note and not c.items.length %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if l.showCredits and c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
+      </figure>
     {%- endfor %}
     </div>
   </div>
 </section>
 {%- endif %}
+<section class="invite">
+  <div class="wrap invite-in">
+    <h2>A different wardrobe for every point of view.</h2>
+    <div>
+      <p>Interested in developing your own? Halie brings the same curiosity and attention to detail to her personal styling work.</p>
+      <div class="actions"><a class="btn" href="/contact/">Work with Halie</a></div>
+    </div>
+  </div>
+</section>

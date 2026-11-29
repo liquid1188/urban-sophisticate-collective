@@ -53,6 +53,21 @@ export default function (eleventyConfig) {
     return { note, items: parts.map((p) => p.trim()).filter(Boolean) };
   });
   eleventyConfig.addFilter("inStory", (items, slug) => (items || []).filter((l) => l.story === slug));
+  // Several photographs of one outfit share one set of credits: the credits are printed under the first of them only.
+  eleventyConfig.addFilter("outfits", (items) => {
+    const shown = [];
+    return (items || []).map((l) => {
+      const c = String(l.credit || "");
+      if (!c.includes(" · ")) return { ...l, showCredits: false };
+      const parts = c.split(" · "), dot = parts[0].lastIndexOf(". ");
+      if (dot >= 0) parts[0] = parts[0].slice(dot + 2);
+      const set = parts.map((x) => x.trim());
+      const repeat = shown.some((prev) => set.every((x) => prev.includes(x)));
+      if (!repeat) shown.push(set);
+      return { ...l, showCredits: !repeat };
+    });
+  });
+  eleventyConfig.addFilter("kickers", (notes) => [...new Set((notes || []).map((n) => n.kicker).filter(Boolean))]);
   eleventyConfig.addFilter("bySrc", (items, src) => (items || []).find((l) => l.src === src));
   eleventyConfig.addFilter("without", (items, slug) => (items || []).filter((n) => n.slug !== slug));
   // only real entries: a name that is not the "Logo here" placeholder, or an uploaded logo

@@ -1,27 +1,70 @@
 {
  "hero": {
-  "title": "Style with a point of view.",
-  "lede": "Personal styling and wardrobe consulting in Cincinnati, with an eye for vintage, designer pieces, and the unexpected combinations that make getting dressed interesting.",
+  "eyebrow": "Personal styling & wardrobe consulting · Cincinnati",
+  "title": "Style is a point of view.",
+  "lede": "The Urban Sophisticate Collective is a personal styling practice founded by Halie Nicole. Drawing on vintage fashion, contemporary designers, and everyday essentials, Halie helps clients develop wardrobes with character, versatility, and a distinctly personal sensibility.",
   "primary": "Request a consultation",
-  "secondary": "Explore styling services"
+  "secondary": "Explore the lookbook"
  },
  "cta": {
   "kicker": "Ready when you are",
-  "title": "Be inspired by your own wardrobe.",
-  "lede": "Tell Halie what you're dressing for and what isn't working. A consultation is where it starts."
+  "title": "Let’s talk clothes.",
+  "lede": "Tell Halie a little about your wardrobe, your tastes, and what you’d like to do differently."
  },
  "footer": {
-  "tagline": "Personal styling and wardrobe consulting.",
+  "tagline": "Personal styling, wardrobe consulting, and a particular appreciation for getting dressed.",
+  "location": "Cincinnati, Ohio · By appointment",
   "appointment": "by appointment.",
-  "newsletterHeading": "Get The Urban Edit",
-  "newsletterBlurb": "What's next, what's loud, and what's worth wearing. Halie's newsletter on Substack."
+  "newsletterHeading": "The Urban Edit",
+  "newsletterBlurb": "Fashion commentary, styling notes, and occasional unpopular opinions from Halie Nicole."
  },
  "newsletter": {
   "kicker": "The newsletter",
-  "lede": "What's next, what's loud, and what's worth wearing."
+  "lede": "Fashion, personal style, and commentary from Halie Nicole. From the collections making headlines to the pieces actually worth wearing."
  },
  "philosophy": {
-  "title": "High street and high fashion can coexist.",
-  "body": "Dressing well does not require a hefty budget. The key lies in understanding which fabrics and styles to choose and knowing where to source them.\n\nA vintage blazer, a Target find, and a designer bag can belong in the same outfit. Knowing how to put them together is the work."
+  "title": "From the high street to high fashion.",
+  "body": "A beautifully tailored blazer needn’t come with a designer price tag. A vintage accessory might be the most interesting piece in an otherwise contemporary outfit.\n\nGood styling comes down to an eye for proportion, color, texture, and the possibilities of putting different things together."
+ },
+ "intro": {
+  "title": "A wardrobe worth getting dressed for.",
+  "body": "Getting dressed should be one of the more enjoyable parts of your day. Whether you’re reconsidering your everyday wardrobe, preparing for a new chapter, or dressing for a particular occasion, Halie brings a fresh perspective to what you wear and how you wear it.\n\nHer approach is informed by fashion history, contemporary design, an appreciation for quality, and a particular fondness for unexpected combinations."
+ },
+ "servicesPreview": {
+  "title": "The art of getting dressed",
+  "button": "Explore the services",
+  "items": [
+   {
+    "name": "Personal styling",
+    "text": "Develop a wardrobe that reflects your tastes, your lifestyle, and the places life takes you."
+   },
+   {
+    "name": "Wardrobe consulting",
+    "text": "Revisit what you already own, discover new combinations, and identify the pieces worth adding."
+   },
+   {
+    "name": "Personal shopping",
+    "text": "Find interesting, well-made pieces across designer collections, vintage sources, and accessible retailers."
+   },
+   {
+    "name": "Occasions & editorial styling",
+    "text": "Wardrobe direction for special occasions, branding photography, and other moments that deserve a little extra consideration."
+   }
+  ]
+ },
+ "lookbookPreview": {
+  "title": "In Halie’s wardrobe",
+  "text": "An ongoing collection of personal style, experiments in dressing, and favorite pieces worn everywhere from Cincinnati to Italy.",
+  "button": "View the lookbook"
+ },
+ "founder": {
+  "title": "Meet Halie Nicole",
+  "text": "A former model, vintage enthusiast, and lifelong student of fashion, Halie founded The Urban Sophisticate Collective to bring her distinctive approach to dressing into the wardrobes of others.",
+  "button": "More about Halie"
+ },
+ "edit": {
+  "title": "The Edit",
+  "text": "A running commentary on fashion, personal style, the collections we’re watching, and the occasional unpopular opinion.",
+  "button": "Read The Edit"
  }
 }

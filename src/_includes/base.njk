@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('uscDesktopView')==='1'){document.querySelector('meta[name="viewport"]').setAttribute('content','width=1280');document.documentElement.classList.add('desktop-view')}}catch(e){}</script>
-  <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} | Personal Stylist and Wardrobe Consultant, Cincinnati{% endif %}</title>
+  <title>{% if metaTitle %}{{ metaTitle }}{% elif title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
   <meta name="description" content="{{ description or site.tagline }}">
   {% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v={{ buildId }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:title" content="{{ metaTitle or title or site.name }}">
   <meta property="og:description" content="{{ description or site.tagline }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:image" content="{{ site.url }}/images/og.png">
@@ -37,13 +37,13 @@
   </div>
 </header>
 <main id="main">{{ content | safe }}</main>
-{% if page.url != "/" and page.url != "/contact/" %}
+{% if page.url != "/" and page.url != "/contact/" and page.url != "/lookbook/" %}
 <section class="invite">
   <div class="wrap invite-in">
     <h2>{{ copy.cta.title }}</h2>
     <div>
       <p>{{ copy.cta.lede }}</p>
-      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a>{% if page.url != '/services/' %}<a class="btn ghost" href="/services/">See the services</a>{% else %}<a class="btn ghost" href="/lookbook/">See the lookbook</a>{% endif %}</div>
+      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a></div>
     </div>
   </div>
 </section>
@@ -52,7 +52,8 @@
   <div class="wrap foot-top">
     <div class="fbrand">
       <a href="/" aria-label="The Urban Sophisticate Collective home"><img class="foot-logo" src="/images/brand/lockup-stacked-dark.svg" alt="The Urban Sophisticate Collective" width="420" height="236" loading="lazy"></a>
-      <p>{{ copy.footer.tagline }} {{ site.territory }}, {{ copy.footer.appointment }}</p>
+      <p>{{ copy.footer.tagline }}</p>
+      <p>{{ copy.footer.location or (site.territory + ", " + copy.footer.appointment) }}</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="{{ site.instagram }}">Instagram</a></p>
     </div>
     <nav class="fnav" aria-label="Footer">
