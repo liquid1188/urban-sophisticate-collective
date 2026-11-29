@@ -26,8 +26,8 @@
   "button": "Read The Urban Edit"
  },
  "philosophy": {
-  "title": "High street and high fashion can coexist.",
-  "body": "A Chanel tie with a Target shirt. A Target set with a Valentino bag. A Banana Republic sweater with Gucci on the arm.\n\nThe secret to dressing well isn’t the price tag. It’s knowing your fabrics, understanding proportion, having an eye for the unusual, and knowing when a piece is worth the splurge.\n\nThere’s a great deal of fashion between the runway and the checkout aisle."
+  "title": "Dressing well does not require a hefty budget.",
+  "body": "If you believe that dressing well requires a hefty budget, think again. A true fashionista can look chic on any budget.\n\nThe key lies in understanding which fabrics and styles to choose and knowing where to source them."
  },
  "servicesPreview": {
   "title": "Let’s get dressed.",
@@ -58,7 +58,7 @@
  },
  "lookbookPreview": {
   "title": "As worn by Halie.",
-  "text": "A little tailoring, a little vintage, some Prada, quite a bit of Target, and whatever else happens to catch her eye.",
+  "text": "Halie blends custom, vintage, and street fashion to craft looks with personality.",
   "button": "Inside the lookbook",
   "looks": [
    {
@@ -75,7 +75,7 @@
    },
    {
     "src": "/images/houndstooth-valentino.jpg",
-    "title": "The high-low edit"
+    "title": "An iconic OOTD"
    }
   ]
  },
