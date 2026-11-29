@@ -536,3 +536,5 @@ figcaption .credit-list { margin-top: .7rem; }
 .story.dark .cap-detail { color: rgba(251, 249, 245, .78); }
 @media (max-width: 900px) { .hero h1 { max-width: 11ch; } }
 @media (max-width: 900px) { .story-head { grid-template-columns: 1fr; } .story-head p { font-size: 1.25rem; } }
+@media (max-width: 900px) { .foot-bottom { flex-direction: column; align-items: center; text-align: center; } .util { justify-content: center; } .util .view-toggle { flex-basis: 100%; text-align: center; } }
+html.desktop-view .foot-bottom { flex-direction: column; align-items: center; text-align: center; } html.desktop-view .util { justify-content: center; } html.desktop-view .util .view-toggle { flex-basis: 100%; text-align: center; }
