@@ -2,11 +2,35 @@
 layout: base.njk
 title: Lookbook
 permalink: /lookbook/
-description: "Looks styled and worn by Halie of The Urban Sophisticate Collective."
+description: "The lookbook of The Urban Sophisticate Collective: looks styled and worn by Halie Nicole, with credits. Vintage, high street, and designer pieces together."
 ---
-<div class="wrap page-head"><h1>Lookbook</h1><p class="lede">Styled and worn by Halie. Vintage, high street, and custom, put together the way we'd do it for you. Credits under each look.</p></div>
-<section class="band" style="padding-top:1.5rem">
-  <div class="wrap gallery">
-  {%- for l in looks.items %}<figure><a href="{{ l.src }}"><img src="{{ l.src }}" alt="{{ l.alt }}" width="{{ l.w }}" height="{{ l.h }}" loading="lazy"></a><figcaption>{{ l.credit }}</figcaption></figure>{% endfor %}
+<div class="wrap page-head"><h1>Lookbook</h1><p class="lede">Styled and worn by Halie. Vintage, high street, and custom, put together the way we'd do it for you. Credits under each look.</p>
+  <nav class="story-nav" aria-label="Stories">{% for s in looks.stories %}{% if (looks.items | inStory(s.slug)).length %}<a href="#{{ s.slug }}">{{ s.title }}</a>{% endif %}{% endfor %}</nav>
+</div>
+{%- for s in looks.stories %}{% set group = looks.items | inStory(s.slug) %}{% if group.length %}
+<section class="story{% if loop.index is even %} alt{% endif %}" id="{{ s.slug }}">
+  <div class="wrap">
+    <header class="story-head"><h2>{{ s.title }}</h2><p>{{ s.intro }}</p></header>
+    <div class="story-grid n{{ group.length }}">
+    {%- for l in group %}{% set c = l.credit | credits %}
+      <figure{% if l.w > l.h %} class="wide"{% endif %}>
+        <a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) " + ("48vw" if loop.first else "30vw") + ", 92vw" %}</a>
+        <figcaption>{% if c.note %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
+      </figure>
+    {%- endfor %}
+    </div>
   </div>
 </section>
+{%- endif %}{% endfor %}
+{%- set loose = looks.items | inStory(undefined) %}{% if loose.length %}
+<section class="story">
+  <div class="wrap">
+    <header class="story-head"><h2>More looks</h2></header>
+    <div class="story-grid n6">
+    {%- for l in loose %}{% set c = l.credit | credits %}
+      <figure><a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) 30vw, 92vw" %}</a><figcaption>{% if c.note %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption></figure>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

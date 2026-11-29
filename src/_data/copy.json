@@ -1,23 +1,27 @@
 {
  "hero": {
-  "title": "Be inspired by your own wardrobe.",
-  "lede": "High street and high fashion can coexist. Halie puts vintage, custom, athletic, and off-the-rack pieces together into looks that express who you already are. For women, men, and children.",
-  "primary": "Book a consultation",
-  "secondary": "How it works"
+  "title": "Style with a point of view.",
+  "lede": "Personal styling and wardrobe consulting in Cincinnati, with an eye for vintage, designer pieces, and the unexpected combinations that make getting dressed interesting.",
+  "primary": "Request a consultation",
+  "secondary": "Explore styling services"
  },
  "cta": {
   "kicker": "Ready when you are",
   "title": "Be inspired by your own wardrobe.",
-  "lede": "A consultation with Halie is where it starts. Tell her what you're dressing for and what isn't working."
+  "lede": "Tell Halie what you're dressing for and what isn't working. A consultation is where it starts."
  },
  "footer": {
-  "tagline": "Personal styling with a fresh approach.",
+  "tagline": "Personal styling and wardrobe consulting.",
   "appointment": "by appointment.",
   "newsletterHeading": "Get The Urban Edit",
   "newsletterBlurb": "What's next, what's loud, and what's worth wearing. Halie's newsletter on Substack."
  },
  "newsletter": {
   "kicker": "The newsletter",
-  "lede": "Your go-to for what's next, what's loud, and what's worth wearing."
+  "lede": "What's next, what's loud, and what's worth wearing."
+ },
+ "philosophy": {
+  "title": "High street and high fashion can coexist.",
+  "body": "Dressing well does not require a hefty budget. The key lies in understanding which fabrics and styles to choose and knowing where to source them.\n\nA vintage blazer, a Target find, and a designer bag can belong in the same outfit. Knowing how to put them together is the work."
  }
 }

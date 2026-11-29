@@ -1,12 +1,14 @@
-{% if partners.partners.length %}
+{#- Only partnerships that have been agreed are shown. Entries marked "proposed" in the editor stay off the site. -#}
+{%- set agreed = partners.partners | confirmed %}
+{%- if agreed.length %}
 <section class="band paper">
   <div class="wrap">
-    <div class="band-head"><h2>Partners</h2></div>
+    <h2>Partners</h2>
     <div class="partners-row">
-    {%- for p in partners.partners %}
-      <a class="partner{% if p.image %} has-image{% endif %}" href="{{ p.url or '#' }}">{% if p.image %}<img class="partner-photo" src="{{ p.image }}" alt="" loading="lazy">{% endif %}<span class="partner-text">{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}<strong>{{ p.name }}</strong>{% endif %}<span>{{ p.detail }}{% if p.status == 'proposed' and site.setupMode %} · in conversation{% endif %}</span></span></a>
+    {%- for p in agreed %}
+      <a class="partner" href="{{ p.url or '#' }}">{% if p.image %}{% pic p.image, "", "220px" %}{% endif %}<span>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">{% else %}<strong>{{ p.name }}</strong>{% endif %}<span>{{ p.detail }}</span></span></a>
     {%- endfor %}
     </div>
   </div>
 </section>
-{% endif %}
+{%- endif %}

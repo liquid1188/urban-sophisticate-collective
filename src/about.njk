@@ -1,39 +1,40 @@
 ---
 layout: base.njk
-title: Halie
+title: Halie Nicole, founder and stylist
 permalink: /about/
-description: "Halie, CEO and lead wardrobe consultant of The Urban Sophisticate Collective, Cincinnati."
+description: "Halie Nicole is the founder and stylist of The Urban Sophisticate Collective, a personal styling and wardrobe consultancy in Cincinnati."
 ---
-<div class="wrap page-head"><p class="kicker">CEO and lead wardrobe consultant</p><h1>Halie</h1><p class="lede">The face of the brand and the creative force behind it. Halie launched The Urban Sophisticate Collective on January 1, 2025, out of a passion for styling and the belief that high street and high fashion pieces can coexist.</p></div>
-<section class="band" style="padding-top:1.5rem">
-  <div class="wrap two-col top">
-    <img src="/images/halie-lipstick-hero.jpg" alt="Halie applying red lipstick in a navy blazer and striped tie" width="1206" height="1506">
-    <div class="prose">
-      <p>She specializes in more than pret-a-porter wardrobing; vintage pieces and custom designs are essential to what she offers. Her styling began years ago, fueled by a passion for fashion and an appreciation for the unconventional, and her knowledge of brands has made her a reliable authority. Modeling is what first sparked her interest in wardrobing, since she styled her own looks on set.</p>
-      <p>She has worked with individuals going through life changes, athletes, and professionals from major industries, and has been collecting vintage and vinyl since 2008.</p>
-      <p>She is a Dalmatian gal and loves her pup, Oakley, named after the neighborhood in Cincinnati. She is a true foodie with a penchant for niche restaurants; ask her about styling and she may also point you to the best dinner in town.</p>
-      <p style="margin-top:2rem"><a class="btn" href="/contact/">Work with Halie</a></p>
+<section class="about-head">
+  <div class="wrap about-grid">
+    <div>
+      <h1>Halie Nicole</h1>
+      <p class="role">Founder and stylist</p>
+      <p class="lede">Halie launched The Urban Sophisticate Collective on January 1, 2025, out of a passion for styling and the belief that high street and high fashion pieces can coexist.</p>
+      <div class="prose">
+        <p>She specializes in more than pret-a-porter wardrobing; vintage pieces and custom designs are essential to what she offers. Her styling began years ago, fueled by a passion for fashion and an appreciation for the unconventional, and her knowledge of brands has made her a reliable authority. Modeling is what first sparked her interest in wardrobing, since she styled her own looks on set.</p>
+        <p>She has worked with individuals going through life changes, athletes, and professionals from major industries, and has been collecting vintage and vinyl since 2008.</p>
+        <p>She is a Dalmatian gal and loves her pup, Oakley, named after the neighborhood in Cincinnati. She is a true foodie with a penchant for niche restaurants; ask her about styling and she may also point you to the best dinner in town.</p>
+      </div>
+      <p class="actions"><a class="btn" href="/contact/">Work with Halie</a></p>
     </div>
+    <figure>{% pic "/images/halie-lipstick-hero.jpg", "Halie applying red lipstick in a navy blazer and striped tie", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
   </div>
 </section>
 <section class="band paper" id="the-name">
-  <div class="wrap two-col top">
-    <div>
-      <p class="kicker">Why the name</p>
-      <h2>What an urban sophisticate is</h2>
-    </div>
+  <div class="wrap name">
+    <h2>What an urban sophisticate is</h2>
     <div class="prose">
       <p>Not a label, and not a budget. An urban sophisticate is someone who knows their city, has range, and dresses like they mean it. Vintage next to this season's drop, a tailored jacket over sneakers, high street and high fashion in the same look, and the confidence to carry it. They know where to eat, what to hear, and what actually works off the runway.</p>
       <p>That is who we style, and who we help people become. The collective is the circle around it: clients, vintage dealers, tailors, and the shops we trust in Cincinnati.</p>
     </div>
   </div>
 </section>
-<section class="band paper">
+<section class="band">
   <div class="wrap">
-    <div class="band-head"><h2>Her own looks</h2><a class="textlink" href="/lookbook/">Full lookbook →</a></div>
+    <div class="split-head"><h2>Her own looks</h2><p><a class="textlink" href="/lookbook/">See the lookbook</a></p></div>
     <div class="strip">
-      {%- for s in ["/images/green-sweater-close.jpg","/images/tosca.jpg","/images/portfolio-throwback.jpg","/images/halie-sunglasses.jpg","/images/houndstooth-valentino.jpg","/images/notre-dame.jpg"] %}
-      <a href="/lookbook/"><img src="{{ s }}" alt="" loading="lazy"></a>
+      {%- for s in ["/images/portfolio-throwback.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
+      <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>
       {%- endfor %}
     </div>
   </div>

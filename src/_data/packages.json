@@ -6,19 +6,19 @@
    "name": "Consultation",
    "price": "",
    "for": "Anyone starting out",
-   "body": "A deep dive into your style goals, what's in your closet now, and how Halie can help. You leave with a clear plan and a price for the rest."
+   "body": "A conversation about how you dress, what is in your closet now, and what you want to change. You leave with a clear plan and a price for the rest."
   },
   {
    "name": "Color analysis and wardrobe audit",
    "price": "",
    "for": "Rebuilding or refreshing a wardrobe",
-   "body": "Your natural undertones and the colors that complement them, then a piece-by-piece audit of what you own. What is working, what can change, what's missing."
+   "body": "Your natural undertones and the colors that complement them, then a piece-by-piece look at what you own. What is working, what can change, and what's missing."
   },
   {
-   "name": "Shopping",
+   "name": "Personal shopping",
    "price": "",
-   "for": "Putting the plan into action",
-   "body": "Curated selections from vintage, high street, athletic, and custom, sourced to your plan and your budget. In person or as a pull sent to you."
+   "for": "Finding the pieces that bring it together",
+   "body": "Selections from vintage, high street, athletic, and custom, sourced to your plan and your budget. In person, or as a pull sent to you."
   },
   {
    "name": "Event and photoshoot styling",
@@ -27,9 +27,9 @@
    "body": "A look for a night out, a wedding, a gala, or a branding shoot. Halie styles the set and the outfit so the photos hold up."
   },
   {
-   "name": "Edits and updates",
+   "name": "Seasonal edits and updates",
    "price": "",
-   "for": "Staying happy with your wardrobe",
+   "for": "Keeping a wardrobe current",
    "body": "Additional edits when needed, seasonal updates, and guidance on mixing and matching, so the wardrobe keeps up with your life."
   }
  ]

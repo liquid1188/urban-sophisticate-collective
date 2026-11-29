@@ -38,6 +38,7 @@ collections:
           - { name: substack, label: Substack URL }
           - { name: substackName, label: Substack name }
           - { name: calendly, label: "Calendly link (paste to enable online booking)", required: false }
+          - { name: web3formsKey, label: "Web3Forms access key (paste to let the consultation form send from the page)", required: false }
           - { name: url, label: Site URL }
           - { name: setupMode, label: Setup mode (noindex), widget: boolean }
       - name: trusted
@@ -69,6 +70,12 @@ collections:
               - { name: lede, label: Intro paragraph, widget: text }
               - { name: primary, label: Main button text }
               - { name: secondary, label: Second button text }
+          - name: philosophy
+            label: Homepage philosophy
+            widget: object
+            fields:
+              - { name: title, label: Statement }
+              - { name: body, label: "Paragraphs (leave a blank line between them)", widget: text }
           - name: cta
             label: Bottom "Ready when you are" band (every page)
             widget: object
@@ -94,7 +101,8 @@ collections:
         label: Lookbook
         file: src/_data/looks.json
         fields:
-          - { name: items, label: Looks, widget: list, fields: [ { name: src, label: Photo, widget: image }, { name: alt, label: Alt text (describe the outfit) }, { name: credit, label: Caption }, { name: w, label: Width in pixels, widget: number, required: false }, { name: h, label: Height in pixels, widget: number, required: false } ] }
+          - { name: stories, label: Stories (the groups the lookbook is arranged in), widget: list, fields: [ { name: slug, label: Short name (lowercase, no spaces) }, { name: title, label: Title }, { name: intro, label: Introduction, widget: text } ] }
+          - { name: items, label: Looks, widget: list, fields: [ { name: src, label: Photo, widget: image }, { name: alt, label: Alt text (describe the outfit) }, { name: credit, label: "Caption (a remark, then credits separated by · )" }, { name: story, label: "Story (the short name of one of the stories above)" }, { name: w, label: Width in pixels, widget: number, required: false }, { name: h, label: Height in pixels, widget: number, required: false } ] }
       - name: reels
         label: Reels
         file: src/_data/reels.json

@@ -1,117 +1,110 @@
 ---
 layout: base.njk
 permalink: /
-description: "Personal styling with a fresh approach. Halie blends vintage, high street, athletic, and custom pieces into a wardrobe that is unmistakably yours. Cincinnati."
+description: "Personal styling and wardrobe consulting in Cincinnati. Halie Nicole brings vintage, designer, and everyday pieces together into a wardrobe that is unmistakably yours."
 ---
+{%- set heroLook = looks.items | bySrc("/images/halie-column.jpg") %}
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker">Personal styling · {{ site.territory }}</p>
-      <h1>{{ copy.hero.title }}</h1>
-      <p class="lede">{{ copy.hero.lede }}</p>
-      <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/services/">{{ copy.hero.secondary }}</a></div>
-    </div>
-    <img class="hero-img" src="/images/halie-column-hero.jpg" alt="Halie in a navy blazer and striped tie, seated on a column with an Hermès bag" width="1206" height="1517" fetchpriority="high">
+  <div class="hero-copy">
+    <h1>{{ copy.hero.title }}</h1>
+    <p class="lede">{{ copy.hero.lede }}</p>
+    <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/services/">{{ copy.hero.secondary }}</a></div>
   </div>
+  <figure class="hero-photo">
+    {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer and striped tie, seated on a column with an Hermès bag", "(min-width: 900px) 50vw, 100vw", { eager: true } %}
+    {%- if heroLook %}{% set hc = heroLook.credit | credits %}{% if hc.items.length %}
+    <figcaption>{{ hc.items.slice(0, 4) | join(". ") }}.</figcaption>
+    {%- endif %}{% endif %}
+  </figure>
 </section>
 {% include "trusted.njk" %}
 
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="band-head"><h2>What the wardrobe consulting process looks like</h2><a class="textlink" href="/services/">All services →</a></div>
-    <div class="steps">
-      <div><p class="num">01</p><h3>Consultation</h3><p>A deep dive into your style goals, and how we can help.</p></div>
-      <div><p class="num">02</p><h3>Color analysis and wardrobe audit</h3><p>What is working, what can we change, and what complements your features.</p></div>
-      <div><p class="num">03</p><h3>Shopping</h3><p>We put the plan into action: curated selections from vintage, high street, athletic, and custom.</p></div>
-      <div><p class="num">04</p><h3>Edits and coaching</h3><p>Additional edits and updates when needed, and guidance on mixing and matching, so you stay happy with your wardrobe.</p></div>
+{%- set proof = looks.items | bySrc("/images/green-sweater-bag.jpg") %}
+<section class="philosophy">
+  <div class="wrap philo">
+    <h2 class="statement">{{ copy.philosophy.title }}</h2>
+    <div class="philo-body">
+      {% for para in copy.philosophy.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
     </div>
-    <p class="lede" style="margin-top:2.5rem">Styling for women, men, and children. Individuals going through life changes, athletes, and professionals from every industry. <a class="textlink" href="/services/">How we work →</a></p>
+    {%- if proof %}{% set pc = proof.credit | credits %}
+    <figure class="philo-photo">
+      {% pic proof.src, proof.alt, "(min-width: 900px) 30vw, 70vw" %}
+      <figcaption><span class="cap-title">In this look</span><ul class="credits">{% for c in pc.items %}<li>{{ c }}</li>{% endfor %}</ul></figcaption>
+    </figure>
+    {%- endif %}
   </div>
 </section>
 
-<section class="band paper quote-band">
-  <div class="wrap"><blockquote>Having a stylist is a game-changer for everyone, whether you're just going out to lunch or stepping onto the red carpet.<cite>Halie</cite></blockquote></div>
+<section class="band services-home" id="services">
+  <div class="wrap svc">
+    <div class="svc-head">
+      <h2>Ways to work with Halie</h2>
+      <p>{{ packages.intro }}</p>
+      <a class="textlink" href="/services/">How the styling experience works</a>
+    </div>
+    <ol class="svc-list">
+    {%- for p in packages.packages %}
+      <li><a href="/pricing/#{{ p.name | slugify }}"><h3>{{ p.name }}</h3><p>{{ p.body }}</p></a></li>
+    {%- endfor %}
+    </ol>
+  </div>
 </section>
 
-<section class="band dark">
+<section class="band dark looks-home">
   <div class="wrap">
-    <div class="band-head"><h2>Lookbook</h2><a class="textlink" href="/lookbook/">See all →</a></div>
-    <div class="strip">
-    {%- set picks = ["/images/green-sweater-close.jpg","/images/houndstooth-valentino.jpg","/images/tosca.jpg","/images/downtown-vintage.jpg","/images/portfolio-throwback.jpg","/images/halie-sunglasses.jpg"] %}
-    {%- for l in looks.items %}{% if l.src in picks %}
-      <a href="/lookbook/" title="{{ l.credit }}"><img src="{{ l.src }}" alt="{{ l.alt }}" width="{{ l.w }}" height="{{ l.h }}" loading="lazy"></a>
+    <div class="split-head"><h2>From the lookbook</h2><p>Styled and worn by Halie. Credits under each look.</p></div>
+    <div class="trio">
+    {%- for s in ["/images/tosca.jpg", "/images/black-coat-steps.jpg", "/images/houndstooth-valentino.jpg"] %}{% set l = looks.items | bySrc(s) %}{% if l %}{% set c = l.credit | credits %}
+      <figure class="t{{ loop.index }}">
+        <a href="/lookbook/#{{ l.story }}">{% pic l.src, l.alt, "(min-width: 900px) 33vw, 80vw" %}</a>
+        <figcaption>{% for st in looks.stories %}{% if st.slug == l.story %}<span class="cap-title">{{ st.title }}</span>{% endif %}{% endfor %}{% if c.note %}<span>{{ c.note }}</span>{% endif %}{% if c.items.length %}<span class="cap-credits">{{ c.items.slice(0, 3) | join(". ") }}.</span>{% endif %}</figcaption>
+      </figure>
     {%- endif %}{% endfor %}
     </div>
+    <p class="more"><a class="btn ghost" href="/lookbook/">See the lookbook</a></p>
   </div>
 </section>
+{% include "testimonials.njk" %}
 
-<section class="band" id="halie">
-  <div class="wrap two-col">
-    <img src="/images/halie-lipstick-hero.jpg" alt="Halie applying red lipstick in a navy blazer and striped tie" width="1206" height="1506" loading="lazy">
+<section class="band halie-home" id="halie">
+  <div class="wrap meet">
+    <figure>{% pic "/images/halie-records.jpg", "Halie in a grey knit in front of shelves of vinyl records", "(min-width: 900px) 34vw, 86vw" %}</figure>
     <div>
-      <p class="kicker">CEO and lead wardrobe consultant</p>
-      <h2>Halie</h2>
-      <p class="lede">The face of the brand and the creative force behind it. Halie brings a fresh and fun twist to personal styling.</p>
-      <p>Vintage gems to custom-made pieces, put together to refresh your wardrobe and add some excitement to your everyday looks. She has worked with individuals going through life changes, athletes, and professionals from major industries, and has collected vintage and vinyl since 2008.</p>
-      <div class="actions"><a class="btn ghost" href="/about/">More about Halie</a><a class="textlink" href="/contact/" style="align-self:center">Work with Halie →</a></div>
+      <h2>Halie Nicole</h2>
+      <p class="role">Founder and stylist</p>
+      <p class="lede">Halie launched The Urban Sophisticate Collective on January 1, 2025, out of a passion for styling and the belief that high street and high fashion pieces can coexist.</p>
+      <p>Modeling is what first sparked her interest in wardrobing, since she styled her own looks on set. She has been collecting vintage and vinyl since 2008, and her knowledge of brands has made her a reliable authority.</p>
+      <div class="actions"><a class="btn ghost" href="/about/">More about Halie</a></div>
     </div>
   </div>
 </section>
 
-<section class="band paper">
+{%- set lead = notes.notes[0] %}
+<section class="band paper edit-home" id="edit">
   <div class="wrap">
-    <div class="band-head"><h2>Notes</h2><a class="textlink" href="/notes/">All notes →</a></div>
-    <div class="notes">
-    {%- for n in notes.notes.slice(0, 3) %}
-      <a class="note-card" href="/notes/{{ n.slug }}/">
-        <img src="{{ n.image }}" alt="" loading="lazy">
-        <p class="kicker">{{ n.kicker }}</p>
-        <h3>{{ n.title }}</h3>
+    <div class="split-head"><h2>The Edit</h2><p>{{ copy.newsletter.lede }} Opinions, style tips, and answers to your questions, from Halie.</p></div>
+    <div class="edit-grid">
+      <a class="edit-lead" href="/notes/{{ lead.slug }}/">
+        {% pic lead.image, "", "(min-width: 900px) 42vw, 100vw" %}
+        <span class="label">{{ lead.kicker }}</span>
+        <h3>{{ lead.title }}</h3>
       </a>
-    {%- endfor %}
+      <ul class="edit-list">
+      {%- for n in notes.notes.slice(1, 6) %}
+        <li><a href="/notes/{{ n.slug }}/"><span class="label">{{ n.kicker }}</span><h3>{{ n.title }}</h3></a></li>
+      {%- endfor %}
+      </ul>
     </div>
+    <p class="more"><a class="btn ghost" href="/notes/">Read The Edit</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
   </div>
 </section>
 
-<section class="band" id="substack">
-  <div class="wrap two-col top">
+<section class="invite">
+  <div class="wrap invite-in">
+    <h2>{{ copy.cta.title }}</h2>
     <div>
-      <p class="kicker">{{ copy.newsletter.kicker }}</p>
-      <h2>The Urban Edit</h2>
-      <p class="lede">{{ copy.newsletter.lede }}</p>
-      <p>Styling tips, runway commentary, outfit inspiration, and all things fashion, from Halie on Substack.</p>
-      {%- if substack.length %}
-      <div class="posts">
-      {%- for p in substack %}<a class="post" href="{{ p.link }}"><span class="kicker">{{ p.date }}</span><strong>{{ p.title }}</strong><span>{{ p.summary }}</span></a>{% endfor %}
-      </div>
-      {%- endif %}
-      <a class="btn" href="{{ site.substack }}">Read and subscribe</a>
+      <p>{{ copy.cta.lede }}</p>
+      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a><a class="btn ghost" href="{{ site.instagram }}">Message on Instagram</a></div>
     </div>
-    <a href="{{ site.substack }}" class="substack-card"><img src="/images/halie-cafe.jpg" alt="Halie" width="1206" height="1201" loading="lazy"><span><strong>The Urban Edit</strong>by Halie Nicole, on Substack</span></a>
-  </div>
-</section>
-
-<section class="band dark" id="reels">
-  <div class="wrap">
-    <div class="band-head"><h2>From the feed</h2><a class="textlink" href="{{ site.instagram }}">@urbansophisticatecollective</a></div>
-    <div class="reels">
-    {%- for r in reels.items %}
-      <figure>
-        <video controls preload="none" poster="{{ r.poster }}" playsinline><source src="{{ r.src }}" type="video/mp4"></video>
-        <figcaption><strong>{{ r.title }}</strong><br>{{ r.note }}</figcaption>
-      </figure>
-    {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band" id="contact">
-  <div class="wrap two-col">
-    <div>
-      <h2>Be inspired by your own wardrobe.</h2>
-      <p class="lede">Tell Halie what you're dressing for and what isn't working. The consultation is where it starts.</p>
-      <div class="actions"><a class="btn" href="/contact/">Book a consultation</a><a class="btn ghost" href="{{ site.instagram }}">Message on Instagram</a></div>
-    </div>
-    <img src="/images/school-ootd.jpg" alt="Halie on the steps" width="1206" height="1500" loading="lazy">
   </div>
 </section>

@@ -1,24 +1,55 @@
 ---
 layout: base.njk
-title: Notes
+title: The Edit
 permalink: /notes/
-description: "Style tips, opinions, and Q&A from Halie."
+description: "The Edit: style tips, opinions, runway notes, and answers to your questions from Halie Nicole of The Urban Sophisticate Collective."
 ---
-<div class="wrap page-head"><h1>Notes</h1><p class="lede">Fashion tips, trends, opinions, and answers to your questions.</p></div>
-<section class="band" style="padding-top:1.5rem">
-  <div class="wrap notes">
-  {%- for n in notes.notes %}
-    <a class="note-card" href="/notes/{{ n.slug }}/"><img src="{{ n.image }}" alt="" loading="lazy"><p class="kicker">{{ n.kicker }}</p><h3>{{ n.title }}</h3></a>
-  {%- endfor %}
+{%- set lead = notes.notes[0] %}
+<div class="wrap page-head"><h1>The Edit</h1><p class="lede">Fashion tips, trends, opinions, and answers to your questions, from Halie.</p></div>
+<section class="band tight">
+  <div class="wrap">
+    <a class="feature" href="/notes/{{ lead.slug }}/">
+      {% pic lead.image, "", "(min-width: 900px) 46vw, 100vw", { eager: true } %}
+      <span><span class="label">{{ lead.kicker }}</span><strong>{{ lead.title }}</strong><span class="byline">By Halie Nicole</span></span>
+    </a>
+    <div class="notes">
+    {%- for n in notes.notes.slice(1) %}
+      <a class="note-card" href="/notes/{{ n.slug }}/">{% pic n.image, "", "(min-width: 900px) 24vw, 46vw" %}<span class="label">{{ n.kicker }}</span><h2>{{ n.title }}</h2></a>
+    {%- endfor %}
+    </div>
   </div>
 </section>
+<section class="band dark" id="substack">
+  <div class="wrap substack">
+    <div>
+      <h2>{{ site.substackName }}</h2>
+      <p class="lede">{{ copy.newsletter.lede }}</p>
+      <p>Styling tips, runway commentary, outfit inspiration, and all things fashion, from Halie on Substack.</p>
+      <a class="btn" href="{{ site.substack }}">Read on Substack</a>
+    </div>
+    {%- if substack.length %}
+    <ul class="posts">{% for p in substack %}<li><a href="{{ p.link }}"><span class="label">{{ p.date }}</span><strong>{{ p.title }}</strong><span>{{ p.summary }}</span></a></li>{% endfor %}</ul>
+    {%- endif %}
+  </div>
+</section>
+{%- set clips = reels.items | live %}{% if clips.length %}
+<section class="band" id="reels">
+  <div class="wrap">
+    <div class="split-head"><h2>On video</h2><p><a class="textlink" href="{{ site.instagram }}">More on Instagram</a></p></div>
+    <div class="reels">
+    {%- for r in clips %}
+      <figure><video controls preload="none" poster="{{ r.poster }}" playsinline aria-label="{{ r.title }}"><source src="{{ r.src }}" type="video/mp4"></video><figcaption><strong>{{ r.title }}</strong> {{ r.note }}</figcaption></figure>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="band paper">
   <div class="wrap">
-    <div class="band-head"><h2>Who we follow</h2></div>
-    <p class="lede" style="margin-bottom:2rem">{{ follows.intro }}</p>
+    <div class="split-head"><h2>Who we follow</h2><p>{{ follows.intro }}</p></div>
     <div class="follows">
     {%- for f in follows.follows %}
-      <a class="follow" href="{{ f.url }}"><span class="handle">@{{ f.handle }}</span><strong>{{ f.name }}</strong><p>{{ f.note }}</p></a>
+      <a class="follow" href="{{ f.url }}"><span class="label">@{{ f.handle }}</span><strong>{{ f.name }}</strong><span>{{ f.note }}</span></a>
     {%- endfor %}
     </div>
   </div>
