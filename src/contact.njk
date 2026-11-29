@@ -3,9 +3,9 @@ layout: base.njk
 title: Request a consultation
 metaTitle: "Request a Styling Consultation | Halie Nicole"
 permalink: /contact/
-description: "Request a wardrobe consultation with Halie Nicole of The Urban Sophisticate Collective, personal stylist in Cincinnati."
+description: "Request a styling consultation with Halie Nicole of The Urban Sophisticate Collective, personal stylist in Cincinnati."
 ---
-<div class="wrap page-head"><h1>Let’s talk about your wardrobe.</h1><p class="lede">Whether you’re interested in a particular styling service or simply looking for a fresh perspective on the way you dress, tell Halie a little about yourself and what you have in mind.</p></div>
+<div class="wrap page-head"><h1>Let’s talk clothes.</h1><p class="lede">Tell Halie a little about yourself, what’s hanging in your closet, and what you’ve been wanting to do differently.</p><p class="lede-2">Whether you’ve got a particular occasion in mind or you’re simply ready for a fresh perspective, the conversation starts here.</p></div>
 <section class="band tight">
   <div class="wrap contact">
     {% if site.calendly %}
@@ -17,20 +17,22 @@ description: "Request a wardrobe consultation with Halie Nicole of The Urban Sop
       <input type="hidden" name="subject" value="Consultation request from the website">
       <label for="f-name">Name</label><input id="f-name" type="text" name="Name" autocomplete="name" required>
       <label for="f-email">Email address</label><input id="f-email" type="email" name="Email" autocomplete="email" required>
-      <label for="f-service">I'm interested in</label>
+      <label for="f-service">I’m interested in</label>
       <select id="f-service" name="Interested in"><option>Personal styling</option><option>Wardrobe consulting</option><option>Personal shopping</option><option>Event styling</option><option>Photoshoot styling</option><option>Travel wardrobe planning</option><option>Something else</option></select>
-      <label for="f-msg">Tell me a little about what you’re looking for.</label><textarea id="f-msg" name="Message" rows="6"></textarea>
-      <button class="btn" type="submit">{% if site.web3formsKey %}Send inquiry{% else %}Write the email{% endif %}</button>
-      {% if site.web3formsKey %}<p class="form-note" data-result role="status" hidden></p>{% else %}<p class="form-note">This opens your own email app with the message written out, addressed to Halie.</p><p class="form-note" data-sent role="status" hidden>Your email app should now be open. If nothing happened, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
+      <label for="f-msg">What are you dressing for?</label>
+      <p class="form-hint" id="f-msg-hint">A new job, an upcoming event, an everyday wardrobe refresh, or a particular style you’ve been wanting to try.</p>
+      <textarea id="f-msg" name="What I am dressing for" rows="6" aria-describedby="f-msg-hint"></textarea>
+      <button class="btn" type="submit">{% if site.web3formsKey %}Send to Halie{% else %}Open an email draft{% endif %}</button>
+      {% if site.web3formsKey %}<p class="form-note" data-result role="status" hidden></p>{% else %}<p class="form-note">This opens a draft in your own email app, addressed to Halie, with what you wrote above. Nothing is sent until you send it.</p><p class="form-note" data-sent role="status" hidden>Your email app should now be open with the draft. If nothing happened, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
     </form>
     {% endif %}
     <div class="contact-side">
       <h2>What happens next</h2>
-      <p>Halie will be in touch to discuss your goals, the services that might be most helpful, and arrangements for your consultation.</p>
-      <h2>Get in touch directly</h2>
+      <p>Halie will be in touch to talk through your wardrobe, your goals, and the styling services that might be the best fit.</p>
+      <h2>Or reach Halie directly</h2>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p><a href="{{ site.instagram }}">Say hello on Instagram</a></p>
       <p>{{ copy.footer.location }}</p>
-      <p><a href="{{ site.instagram }}">Instagram</a></p>
     </div>
   </div>
 </section>

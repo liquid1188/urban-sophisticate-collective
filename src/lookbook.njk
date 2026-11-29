@@ -3,51 +3,65 @@ layout: base.njk
 title: Lookbook
 metaTitle: "Lookbook | Halie Nicole & The Urban Sophisticate Collective"
 permalink: /lookbook/
-description: "Explore Halie Nicole’s personal style through vintage fashion, contemporary designers, tailoring, and everyday wardrobe favorites."
+description: "Halie Nicole's lookbook: from the high street to high fashion, with some vintage, custom pieces, and the occasional particularly good find."
+closing: "Halie does this for other people’s wardrobes, too."
 ---
-<div class="wrap page-head"><h1>Lookbook</h1>
-  <p class="lede">A selection from Halie Nicole’s personal wardrobe, spanning tailored classics, vintage finds, contemporary designers, and unexpected high-street favorites.</p>
-  <p class="lede-2">Photographed across everyday life, special occasions, and styling projects.</p>
+{#- One macro prints a photograph that opens in the viewer. The viewer reads its caption from the link itself. -#}
+{%- macro look(l, sizes, title, credits) -%}
+<a href="{{ l.src }}" data-look data-title="{{ title }}" data-credits="{{ credits | join(' · ') }}">{% pic l.src, l.alt, sizes %}</a>
+{%- endmacro %}
+<div class="wrap page-head look-head"><h1>Lookbook</h1>
+  <p class="lede">From the high street to high fashion, with some vintage, custom pieces, and the occasional particularly good find.</p>
+  <p class="byline">Styled and worn by Halie Nicole.</p>
   <nav class="story-nav" aria-label="Stories">{% for s in looks.stories %}{% if (looks.items | inStory(s.slug)).length %}<a href="#{{ s.slug }}">{{ s.title }}</a>{% endif %}{% endfor %}</nav>
 </div>
 {%- set n = 0 %}
-{%- for s in looks.stories %}{% set group = looks.items | inStory(s.slug) | outfits %}{% if group.length %}{% set n = n + 1 %}
-<section class="story{% if n is even %} alt{% endif %}" id="{{ s.slug }}">
+{%- for s in looks.stories %}{% set blocks = looks.items | inStory(s.slug) | lookBlocks %}{% if blocks.length %}{% set n = n + 1 %}
+<section class="story story-{{ s.slug }}{% if s.slug == 'berlin' %} dark{% elif n is even %} alt{% endif %}" id="{{ s.slug }}" aria-labelledby="st-{{ s.slug }}">
   <div class="wrap">
-    <header class="story-head"><h2><span class="story-num">{{ "0" if n < 10 }}{{ n }}</span> {{ s.title }}</h2><p>{{ s.intro }}</p></header>
-    <div class="story-grid n{{ group.length }}">
-    {%- for l in group %}{% set c = l.credit | credits %}
-      <figure{% if l.w > l.h %} class="wide"{% endif %}>
-        <a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) " + ("48vw" if loop.first else "30vw") + ", 92vw" %}</a>
-        <figcaption>{% if l.note %}<span class="cap-note">{{ l.note }}</span>{% elif c.note and not c.items.length %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if l.showCredits and c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
-      </figure>
-    {%- endfor %}
+    <header class="story-head"><h2 id="st-{{ s.slug }}">{{ s.title }}</h2><p>{{ s.intro }}</p></header>
+    {%- set firstOutfit = true %}
+    {%- for b in blocks %}
+    {%- if b.type == "outfit" %}
+    <div class="outfit k{{ b.rest.length if b.rest.length < 5 else 'n' }}{% if n is even %} flip{% endif %}">
+      <figure class="o-lead">{{ look(b.lead, "(min-width: 900px) 46vw, 92vw", b.title or s.title, b.set) }}</figure>
+      <div class="o-credits">
+        {% if b.title %}<p class="o-title">{{ b.title }}</p>{% endif %}
+        {% if b.pairs.length %}<dl class="credit-list">{% for p in b.pairs %}<div><dt>{{ p.piece }}</dt><dd>{{ p.maker }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if firstOutfit and s.credit %}<p class="o-source">{{ s.credit }}</p>{% endif %}
+      </div>
+      {%- for l in b.rest %}
+      <figure class="o-more m{{ loop.index }}{% if loop.last and loop.length is odd %} solo{% endif %}">{{ look(l, "(min-width: 900px) 23vw, 46vw", l.note or b.title or s.title, b.set) }}{% if l.note %}<figcaption><span class="cap-note">{{ l.note }}</span></figcaption>{% endif %}</figure>
+      {%- endfor %}
     </div>
-    {% if s.credit %}<p class="story-credit">{{ s.credit }}</p>{% endif %}
+    {%- set firstOutfit = false %}
+    {%- else %}
+    <div class="singles s{{ b.items.length if b.items.length < 5 else 'n' }}{% if b.items[0].wide %} w{% endif %}{% if n is even %} flip{% endif %}">
+      {%- for g in b.items %}
+      <figure class="single{% if g.wide %} wide{% endif %}">
+        {{ look(g.lead, "(min-width: 900px) 46vw, 92vw", g.title or s.title, g.set) }}
+        {% if g.title or g.detail or g.pairs.length %}<figcaption>
+          {% if g.title %}<span class="cap-note">{{ g.title }}</span>{% endif %}
+          {% if g.detail %}<span class="cap-detail">{{ g.detail }}</span>{% endif %}
+          {% if g.pairs.length %}<dl class="credit-list">{% for p in g.pairs %}<div><dt>{{ p.piece }}</dt><dd>{{ p.maker }}</dd></div>{% endfor %}</dl>{% endif %}
+        </figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- endfor %}
   </div>
 </section>
 {%- endif %}{% endfor %}
-{%- set loose = looks.items | inStory(undefined) | outfits %}{% if loose.length %}
+{%- set loose = looks.items | inStory(undefined) | lookBlocks %}{% if loose.length %}
 <section class="story">
   <div class="wrap">
     <header class="story-head"><h2>More looks</h2></header>
-    <div class="story-grid n6">
-    {%- for l in loose %}{% set c = l.credit | credits %}
-      <figure{% if l.w > l.h %} class="wide"{% endif %}>
-        <a href="{{ l.src }}" data-look>{% pic l.src, l.alt, "(min-width: 900px) 30vw, 92vw" %}</a>
-        <figcaption>{% if l.note %}<span class="cap-note">{{ l.note }}</span>{% elif c.note and not c.items.length %}<span class="cap-note">{{ c.note }}</span>{% endif %}{% if l.showCredits and c.items.length %}<ul class="credits">{% for i in c.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</figcaption>
-      </figure>
-    {%- endfor %}
+    <div class="singles sn">
+    {%- for b in loose %}{% for g in (b.items if b.type == "singles" else [b]) %}
+      <figure class="single">{{ look(g.lead, "(min-width: 900px) 30vw, 92vw", g.title, g.set) }}{% if g.title %}<figcaption><span class="cap-note">{{ g.title }}</span></figcaption>{% endif %}</figure>
+    {%- endfor %}{% endfor %}
     </div>
   </div>
 </section>
 {%- endif %}
-<section class="invite">
-  <div class="wrap invite-in">
-    <h2>A different wardrobe for every point of view.</h2>
-    <div>
-      <p>Interested in developing your own? Halie brings the same curiosity and attention to detail to her personal styling work.</p>
-      <div class="actions"><a class="btn" href="/contact/">Work with Halie</a></div>
-    </div>
-  </div>
-</section>

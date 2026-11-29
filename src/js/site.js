@@ -13,7 +13,9 @@
   const dlg = document.getElementById("viewer"), links = [...document.querySelectorAll("a[data-look]")];
   if (dlg && dlg.showModal && links.length) {
     const img = dlg.querySelector("#viewer-img"), cap = dlg.querySelector("#viewer-cap"); let at = 0;
-    const show = (i) => { at = (i + links.length) % links.length; const a = links[at], fig = a.closest("figure"), c = fig && fig.querySelector("figcaption"); img.src = a.href; img.alt = a.querySelector("img")?.alt || ""; cap.innerHTML = c ? c.innerHTML : ""; };
+    const line = (cls, text) => { const el = document.createElement("span"); el.className = cls; el.textContent = text; return el; };
+    const show = (i) => { at = (i + links.length) % links.length; const a = links[at]; img.src = a.href; img.alt = a.querySelector("img")?.alt || ""; cap.textContent = "";
+      if (a.dataset.title) cap.append(line("cap-note", a.dataset.title)); if (a.dataset.credits) cap.append(line("viewer-credits", a.dataset.credits)); };
     links.forEach((a, i) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(i); dlg.showModal(); }));
     dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); else if (e.target.closest("[data-prev]")) show(at - 1); else if (e.target.closest("[data-next]")) show(at + 1); });
     dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); else if (e.key === "ArrowRight") show(at + 1); });

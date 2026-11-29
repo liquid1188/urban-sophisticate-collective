@@ -16,15 +16,15 @@ eleventyComputed:
       <h1>{{ n.title }}</h1>
       <p class="byline">By Halie Nicole</p>
     </header>
-    <figure>{% pic n.image, "", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
+    <figure>{% pic n.image, "", "(min-width: 900px) 38vw, 100vw", { eager: true } %}</figure>
     <div class="prose">
       {% if n.q %}<blockquote class="pull">{{ n.q }}<cite>{{ n.asker }}</cite></blockquote>{% endif %}
       {% for para in n.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
-      <p class="actions"><a class="btn ghost" href="/contact/">Ask Halie a question</a></p>
+      <p class="quiet-invite">Have a question about your own wardrobe? <a class="textlink" href="/contact/">Ask Halie</a></p>
     </div>
   </div>
 </article>
-<section class="band paper">
+<section class="band paper more-edit">
   <div class="wrap">
     <div class="split-head"><h2>More from The Edit</h2><p><a class="textlink" href="/notes/">All of The Edit</a></p></div>
     <div class="notes">

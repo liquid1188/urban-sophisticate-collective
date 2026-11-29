@@ -3,9 +3,9 @@ layout: base.njk
 title: Ways to work together
 metaTitle: "Styling Services & Pricing | The Urban Sophisticate Collective"
 permalink: /pricing/
-description: "Ways to work with Halie Nicole, personal stylist in Cincinnati: an initial consultation, wardrobe review and color analysis, personal shopping, event and photoshoot styling, and seasonal styling."
+description: "Ways to work with Halie Nicole, personal stylist in Cincinnati: a consultation, color analysis and wardrobe audit, personal shopping, event and photoshoot styling, and seasonal edits."
 ---
-<div class="wrap page-head"><p class="label">Ways to work together</p><h1>Find the right approach for you.</h1><p class="lede">{{ packages.intro }}</p></div>
+<div class="wrap page-head"><h1>Ways to work together.</h1><p class="lede">{{ packages.intro }}</p></div>
 <section class="band tight">
   <div class="wrap">
     <ul class="svc-list wide">
@@ -13,7 +13,7 @@ description: "Ways to work with Halie Nicole, personal stylist in Cincinnati: an
       <li id="{{ p.name | slugify }}"><div><h2>{{ p.name }}</h2><p>{{ p.body }}</p>{% if p.price %}<p class="price">{{ p.price }}</p>{% endif %}</div></li>
     {%- endfor %}
     </ul>
-    <div class="pricing-note"><h2>Pricing</h2><p>{{ packages.note }}</p></div>
+    <div class="pricing-note"><h2>Pricing</h2><div><p>{{ packages.note }}</p><p class="actions"><a class="btn" href="/contact/">Request a consultation</a></p></div></div>
   </div>
 </section>
 {% include "testimonials.njk" %}

@@ -67,6 +67,44 @@ export default function (eleventyConfig) {
       return { ...l, showCredits: !repeat };
     });
   });
+  // Fashion credits as a two-column list: the piece on the left, who made it on the right.
+  // "Blazer Banana Republic" -> { piece: "Blazer", maker: "Banana Republic" }. A new maker can be written "Piece: Maker".
+  const MAKERS = ["Van Cleef & Arpels", "Banana Republic", "Bottega Veneta", "Marc Jacobs", "Mulberry Silk", "Ferragamo", "Valentino", "Burberry", "PopSugar", "Miu Miu", "Ray-Ban", "Cartier", "Hermès", "Chanel", "Celine", "Target", "J.Crew", "Levi's", "Levi’s", "Alaïa", "Gucci", "Prada", "Mango", "Loft", "YSL"];
+  const pair = (entry) => {
+    const e = String(entry).trim();
+    if (e.includes(": ")) { const i = e.indexOf(": "); return { piece: e.slice(0, i), maker: e.slice(i + 2) }; }
+    if (/^vintage /i.test(e)) { const r = e.slice(8); return { piece: r.charAt(0).toUpperCase() + r.slice(1), maker: "Vintage" }; }
+    for (const m of MAKERS) { const i = e.indexOf(" " + m); if (i > 0) return { piece: e.slice(0, i), maker: e.slice(i + 1) }; }
+    const i = e.indexOf(" "); return i > 0 ? { piece: e.slice(0, i), maker: e.slice(i + 1) } : { piece: e, maker: "" };
+  };
+  eleventyConfig.addFilter("creditPairs", (credit) => { const c = String(credit || ""); if (!c.includes(" · ")) return []; const parts = c.split(" · "), dot = parts[0].lastIndexOf(". "); if (dot >= 0) parts[0] = parts[0].slice(dot + 2); return parts.map((x) => x.trim()).filter(Boolean).map(pair); });
+  // The lookbook is arranged by outfit. Photographs of one outfit sit together around a lead photograph and share one credit list;
+  // a photograph with no credits of its own belongs to the outfit before it. Outfits with a single photograph are gathered into a looser row.
+  const words = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9à-ÿ ]/g, " ").split(/\s+/).filter(Boolean);
+  const STOP = new Set(["ootd", "a", "an", "the", "and", "in", "at", "of", "out", "with", "for", "from"]);
+  eleventyConfig.addFilter("lookBlocks", (items) => {
+    const groups = [];
+    for (const l of items || []) {
+      const raw = String(l.credit || "").trim(); let set = [], note = raw;
+      if (raw.includes(" · ")) { const parts = raw.split(" · "), dot = parts[0].lastIndexOf(". "); note = ""; if (dot >= 0) { note = parts[0].slice(0, dot + 1); parts[0] = parts[0].slice(dot + 2); } set = parts.map((x) => x.trim()).filter(Boolean); }
+      const prev = groups[groups.length - 1];
+      if (prev && (!raw || (set.length && prev.set.length && set.every((x) => prev.set.includes(x))))) { prev.rest.push(l); continue; }
+      let detail = set.length ? "" : note; const t = String(l.note || "").replace(/[.\s]+$/, "");
+      if (detail && t && detail.toLowerCase().startsWith(t.toLowerCase())) detail = detail.slice(t.length).replace(/^[.\s]+/, "");
+      if (detail && words(detail).every((w) => STOP.has(w) || words(l.note).includes(w))) detail = "";
+      groups.push({ lead: l, rest: [], set, pairs: set.map(pair), title: l.note || "", detail, wide: (dims[l.src] || {}).w > (dims[l.src] || {}).h });
+    }
+    const blocks = [];
+    for (const g of groups) {
+      if (g.rest.length) { blocks.push({ type: "outfit", ...g }); continue; }
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === "singles") last.items.push(g); else blocks.push({ type: "singles", items: [g] });
+    }
+    return blocks;
+  });
+  eleventyConfig.addFilter("bySlugs", (notes, slugs) => (slugs || []).map((s) => (notes || []).find((n) => n.slug === s)).filter(Boolean));
+  eleventyConfig.addFilter("notIn", (notes, slugs) => (notes || []).filter((n) => !(slugs || []).includes(n.slug)));
+  eleventyConfig.addFilter("firstPara", (body) => String(body || "").split("\n\n")[0]);
   eleventyConfig.addFilter("kickers", (notes) => [...new Set((notes || []).map((n) => n.kicker).filter(Boolean))]);
   eleventyConfig.addFilter("bySrc", (items, src) => (items || []).find((l) => l.src === src));
   eleventyConfig.addFilter("without", (items, slug) => (items || []).filter((n) => n.slug !== slug));

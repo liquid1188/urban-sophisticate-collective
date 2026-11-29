@@ -37,13 +37,13 @@
   </div>
 </header>
 <main id="main">{{ content | safe }}</main>
-{% if page.url != "/" and page.url != "/contact/" and page.url != "/lookbook/" %}
+{% if closing %}
 <section class="invite">
   <div class="wrap invite-in">
     <h2>{{ copy.cta.title }}</h2>
     <div>
-      <p>{{ copy.cta.lede }}</p>
-      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a></div>
+      <p>{{ closing }}</p>
+      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a><a class="textlink" href="{{ site.instagram }}">{{ copy.cta.secondary }}</a></div>
     </div>
   </div>
 </section>
@@ -67,7 +67,7 @@
       <a href="/contact/">Request a consultation</a>
     </nav>
     <div class="fnews">
-      <h2>{{ copy.footer.newsletterHeading }}</h2>
+      <h2 class="ue-name">{{ copy.footer.newsletterHeading }}</h2>
       <p>{{ copy.footer.newsletterBlurb }}</p>
       <form class="news-form" action="{{ site.substack }}/subscribe" method="get" target="_blank" rel="noopener">
         <label class="sr" for="nl-email">Your email address</label>
@@ -78,7 +78,7 @@
   </div>
   <div class="wrap foot-bottom">
     <span>&copy; {{ today | year }} The Urban Sophisticate Collective</span>
-    <span class="util"><a href="/admin/">Sign in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><button type="button" class="view-toggle" id="viewToggle">View desktop version</button></span>
+    <span class="util"><button type="button" class="view-toggle" id="viewToggle">View desktop version</button><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a href="/admin/">Sign in</a></span>
   </div>
 </footer>
 <dialog class="viewer" id="viewer" aria-label="Photograph">

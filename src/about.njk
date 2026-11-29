@@ -3,43 +3,52 @@ layout: base.njk
 title: Halie Nicole
 metaTitle: "Halie Nicole | Cincinnati Personal Stylist"
 permalink: /about/
-description: "Meet the founder of The Urban Sophisticate Collective, a Cincinnati-based personal styling and wardrobe consulting practice."
+description: "Meet Halie Nicole, founder of The Urban Sophisticate Collective, a personal styling and wardrobe consulting practice in Cincinnati."
 ---
-<section class="about-head">
-  <div class="wrap about-grid">
-    <div>
-      <p class="label">Founder &amp; personal stylist</p>
+<article class="profile">
+  <div class="wrap profile-top">
+    <figure class="profile-lead">{% pic "/images/halie-lipstick-hero.jpg", "Halie applying red lipstick in a navy blazer and striped tie", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
+    <div class="profile-intro">
       <h1>Halie Nicole</h1>
-      <p class="lede">Halie Nicole founded The Urban Sophisticate Collective in January 2025, bringing together her enthusiasm for fashion, her experience in front of the camera, and her fascination with the possibilities of an individual wardrobe.</p>
+      <p class="role">Founder &amp; personal stylist</p>
+      <p class="lede">Halie launched The Urban Sophisticate Collective on January 1, 2025, with a particular conviction about fashion. High street and high fashion belong together.</p>
       <div class="prose">
-        <p>Her interest in styling began during her modeling years, when she frequently assembled her own looks for photoshoots. It developed into an appreciation for everything from the construction of a well-made garment to the unexpected charm of an unusual vintage find.</p>
-        <p>Halie’s approach draws freely from contemporary fashion, vintage clothing, designer collections, and custom pieces. She is particularly interested in how seemingly different aesthetics can come together to create something distinctive.</p>
-        <p>Her work has included styling for professionals, athletes, and individuals navigating changes in their lives and wardrobes.</p>
-        <p>Away from fashion, Halie has been collecting vintage pieces and vinyl records since 2008. She’s an enthusiastic explorer of Cincinnati’s restaurant scene and shares her home with Oakley, her Dalmatian, named after the Cincinnati neighborhood.</p>
+        <p>Her interest in wardrobing began during her modeling years, when she styled her own looks on set. What started there grew into an appreciation for unusual silhouettes, interesting fabrics, vintage pieces, custom designs, and the very different things that can happen when you put them together.</p>
       </div>
+    </div>
+  </div>
+  <div class="wrap profile-more">
+    <div class="prose">
+      <p>A vintage and vinyl collector since 2008, Halie has a soft spot for things with a little history and a great eye for the unexpected.</p>
+      <p>Her approach to styling is informed by an appreciation for designer fashion and an equally enthusiastic interest in what can be found without the designer price tag.</p>
+      <p>When she’s not thinking about clothes, she’s probably looking for a good restaurant, adding to her record collection, or spending time with Oakley, her beloved Dalmatian, named after the Cincinnati neighborhood.</p>
+      <p>Ask her about your wardrobe and you might leave with a dinner recommendation, too.</p>
       <p class="actions"><a class="btn" href="/contact/">Work with Halie</a></p>
     </div>
-    <figure>{% pic "/images/halie-lipstick-hero.jpg", "Halie applying red lipstick in a navy blazer and striped tie", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
+    <figure class="profile-records">{% pic "/images/halie-records.jpg", "Halie in a grey knit and round glasses in front of shelves of vinyl records", "(min-width: 900px) 30vw, 70vw" %}</figure>
+    <figure class="profile-cafe">{% pic "/images/halie-cafe.jpg", "Halie at a café table, sunglasses pushed up into her hair", "(min-width: 900px) 22vw, 46vw" %}</figure>
   </div>
-</section>
+</article>
 <section class="band paper" id="the-name">
   <div class="wrap name">
-    <h2>The urban sophisticate</h2>
+    <h2>What is an urban sophisticate?</h2>
     <div class="prose">
-      <p>The urban sophisticate is curious, culturally engaged, and entirely comfortable developing an aesthetic of their own.</p>
-      <p>They might spend Saturday afternoon searching for vintage pieces, wear a tailored jacket with sneakers, or pair something from a recent designer collection with a favorite find from the high street.</p>
-      <p>Their interests extend beyond fashion to music, art, food, architecture, travel, and the character of the city around them. All of those things inevitably find their way into the wardrobe.</p>
-      <p>The Urban Sophisticate Collective grew out of that sensibility.</p>
+      <p>An urban sophisticate has a good eye, an adventurous palate, and probably a few things in their closet that nobody else quite understands.</p>
+      <p>They appreciate a beautifully tailored jacket, know the pleasure of discovering something vintage, and can find just as much excitement in an unexpected high-street purchase as in a designer collection.</p>
+      <p>They’re interested in the world around them. The restaurant that just opened, the record shop around the corner, the latest runway collection, an evening at the opera.</p>
+      <p>Fashion is part of a much larger cultural curiosity.</p>
+      <p>The Urban Sophisticate Collective is a place for that sensibility to come together.</p>
     </div>
   </div>
 </section>
 <section class="band">
   <div class="wrap">
-    <div class="split-head"><h2>A glimpse into Halie’s wardrobe</h2><p><a class="btn ghost" href="/lookbook/">Explore the lookbook</a></p></div>
+    <div class="split-head"><h2>As worn by Halie.</h2><p>A little tailoring, a little vintage, some Prada, quite a bit of Target, and whatever else happens to catch her eye.</p></div>
     <div class="strip">
       {%- for s in ["/images/portfolio-throwback.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
       <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>
       {%- endfor %}
     </div>
+    <p class="more"><a class="btn" href="/contact/">Request a consultation</a><a class="btn ghost" href="/lookbook/">Inside the lookbook</a><a class="textlink" href="{{ site.instagram }}">Say hello on Instagram</a></p>
   </div>
 </section>

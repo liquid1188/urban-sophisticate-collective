@@ -3,38 +3,38 @@
   {
    "slug": "tailoring",
    "title": "The art of tailoring",
-   "intro": "Menswear-inspired silhouettes, structured jackets, expressive accessories, and a particular appreciation for the necktie.",
-   "credit": "January 2025 branding editorial."
+   "intro": "A Chanel tie, a Target shirt, a navy blazer, and an Hermès bag. Menswear has always been a wonderful place to borrow ideas.",
+   "credit": "January 2025 branding editorial"
   },
   {
    "slug": "high-low",
-   "title": "High street, high fashion",
-   "intro": "An exercise in contrasts. Accessible tailoring and everyday knitwear alongside some of fashion’s most recognizable accessories.",
-   "credit": "January 2025 branding editorial."
+   "title": "The high-low edit",
+   "intro": "Target and Valentino in the same outfit? Absolutely. A little houndstooth, a little gold, and proof that a good eye is worth more than a big budget.",
+   "credit": "January 2025 branding editorial"
   },
   {
    "slug": "city",
-   "title": "Around town",
-   "intro": "Clothes for the city, from evenings at the opera to afternoons spent exploring the neighborhood.",
+   "title": "Out in the city",
+   "intro": "Opera nights, downtown tailoring, a little pattern mixing, and the pleasure of getting dressed with somewhere to go.",
    "credit": ""
   },
   {
    "slug": "berlin",
-   "title": "A study in black",
-   "intro": "Drawing on the darker palettes and distinctive silhouettes associated with Berlin, these looks explore the possibilities of monochromatic dressing.",
+   "title": "Monochrome, with Berliner taste",
+   "intro": "Head-to-toe black, crushed velvet, Prada, and a distinctly Berlin sensibility. Because monochrome doesn’t have to mean monotonous.",
    "credit": ""
   },
   {
    "slug": "off-duty",
    "title": "Off duty",
-   "intro": "Collegiate references, weekend dressing, and the pieces that make their way into everyday rotation.",
+   "intro": "Game days, weekends, collegiate classics, and a few favorites that never stay in the closet for very long.",
    "credit": ""
   },
   {
    "slug": "archives",
    "title": "From the archives",
-   "intro": "Earlier photographs from Halie’s modeling years and personal travels, tracing some of the experiences that helped shape her approach to styling.",
-   "credit": "From the Italy archives."
+   "intro": "A few favorites from Halie’s modeling days and travels in Italy. The photograph may be older. The outfit still works.",
+   "credit": ""
   }
  ],
  "items": [
@@ -45,7 +45,7 @@
    "w": 1206,
    "h": 1509,
    "story": "tailoring",
-   "note": "A navy blazer, burgundy shirt, and striped Chanel tie, finished with gold jewelry and a structured Hermès bag."
+   "note": ""
   },
   {
    "src": "/images/halie-sunglasses.jpg",
@@ -90,7 +90,7 @@
    "w": 1206,
    "h": 1507,
    "story": "high-low",
-   "note": "Houndstooth and gold. A matching Target ensemble styled with a Valentino bag and Prada shoes."
+   "note": "An iconic OOTD."
   },
   {
    "src": "/images/gold-clutch.jpg",
@@ -135,7 +135,7 @@
    "w": 1206,
    "h": 1502,
    "story": "high-low",
-   "note": "An everyday knit from Banana Republic, worn with Gucci accessories."
+   "note": ""
   },
   {
    "src": "/images/green-sweater-close.jpg",
@@ -162,7 +162,7 @@
    "w": 1199,
    "h": 1580,
    "story": "city",
-   "note": "An evening at Cincinnati Opera for the opening of Tosca."
+   "note": "A night at the opera"
   },
   {
    "src": "/images/downtown-vintage.jpg",
@@ -171,7 +171,7 @@
    "w": 1206,
    "h": 1600,
    "story": "city",
-   "note": "Downtown dressing in a Prada blazer, everyday denim, and Ferragamo accessories."
+   "note": "Downtown Vintage Vibe"
   },
   {
    "src": "/images/saturday-ootd.jpg",
@@ -180,16 +180,16 @@
    "w": 1206,
    "h": 1506,
    "story": "city",
-   "note": "A Saturday study in mixed patterns, layered textures, and familiar favorites."
+   "note": "Saturday, in mixed company"
   },
   {
    "src": "/images/night-street.jpg",
    "alt": "Plaid blazer, sweater tied at the shoulders, cap, and a white bag at night",
-   "credit": "A night out in the neighborhood. Plaid blazer, sweater over the shoulders, wide-leg trousers",
+   "credit": "Plaid blazer, sweater over the shoulders, wide-leg trousers",
    "w": 1206,
    "h": 1502,
    "story": "city",
-   "note": "A neighborhood evening in plaid tailoring, wide-leg trousers, and layered knitwear."
+   "note": "An evening in the neighborhood"
   },
   {
    "src": "/images/black-coat-steps.jpg",
@@ -198,7 +198,7 @@
    "w": 1206,
    "h": 1506,
    "story": "berlin",
-   "note": "Prada outerwear and accessories, textured layers, Cartier rings, and Bottega Veneta earrings."
+   "note": ""
   },
   {
    "src": "/images/black-coat-full.jpg",
@@ -234,7 +234,7 @@
    "w": 1206,
    "h": 1507,
    "story": "berlin",
-   "note": "From the Berlin Fashion Week edition."
+   "note": "The Berlin Fashion Week issue"
   },
   {
    "src": "/images/notre-dame.jpg",
@@ -243,7 +243,7 @@
    "w": 1206,
    "h": 1506,
    "story": "off-duty",
-   "note": "Game day at Notre Dame in corduroy tailoring, a Polo Bear sweater, and wide-leg denim."
+   "note": "Game day at Notre Dame"
   },
   {
    "src": "/images/school-ootd.jpg",
@@ -252,7 +252,7 @@
    "w": 1206,
    "h": 1500,
    "story": "off-duty",
-   "note": "A collegiate take on everyday dressing."
+   "note": "School edition"
   },
   {
    "src": "/images/sweater-vest-mirror.jpg",
@@ -261,21 +261,21 @@
    "w": 1206,
    "h": 1500,
    "story": "off-duty",
-   "note": "The weekend uniform."
+   "note": "Weekend uniform"
   },
   {
    "src": "/images/spring-culottes.jpg",
    "alt": "Black leather jacket, silk scarf, gingham culottes, and mesh flats on a porch",
-   "credit": "Spring things and the Alaïa flats",
+   "credit": "Spring things",
    "w": 1206,
    "h": 1499,
    "story": "off-duty",
-   "note": "A spring wardrobe featuring Alaïa flats."
+   "note": "Spring things"
   },
   {
    "src": "/images/spring-culottes-selfie.jpg",
    "alt": "Leather jacket, silk scarf, and gold watch",
-   "credit": "Spring things",
+   "credit": "",
    "w": 1206,
    "h": 1507,
    "story": "off-duty",
@@ -284,11 +284,11 @@
   {
    "src": "/images/spring-flats.jpg",
    "alt": "Mesh Mary Jane flats and gingham culottes on porch boards",
-   "credit": "The Alaïa flats",
+   "credit": "",
    "w": 1206,
    "h": 1506,
    "story": "off-duty",
-   "note": ""
+   "note": "The Alaïa flats"
   },
   {
    "src": "/images/yellow-dress-italy.jpg",
@@ -297,7 +297,7 @@
    "w": 1206,
    "h": 901,
    "story": "archives",
-   "note": "An afternoon in Italy."
+   "note": ""
   },
   {
    "src": "/images/portfolio-throwback.jpg",
@@ -306,7 +306,7 @@
    "w": 1206,
    "h": 1507,
    "story": "archives",
-   "note": "From Halie’s modeling portfolio."
+   "note": "A portfolio throwback."
   },
   {
    "src": "/images/red-sweater-cafe.jpg",
@@ -315,7 +315,7 @@
    "w": 1206,
    "h": 1509,
    "story": "archives",
-   "note": "Tiramisu and a little Italian glamour."
+   "note": "Tiramisu, but make it chic."
   }
  ]
 }

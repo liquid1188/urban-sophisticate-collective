@@ -2,7 +2,7 @@
 layout: base.njk
 permalink: /
 metaTitle: "Personal Stylist in Cincinnati | The Urban Sophisticate Collective"
-description: "Personal styling, wardrobe consulting, personal shopping, and occasion styling by Halie Nicole in Cincinnati, Ohio."
+description: "Personal styling and wardrobe consulting in Cincinnati by Halie Nicole, where vintage finds, high-street favorites, and designer pieces share a closet."
 ---
 {%- set heroLook = looks.items | bySrc("/images/halie-column.jpg") %}
 <section class="hero">
@@ -13,27 +13,54 @@ description: "Personal styling, wardrobe consulting, personal shopping, and occa
     <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/lookbook/">{{ copy.hero.secondary }}</a></div>
   </div>
   <figure class="hero-photo">
-    {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer and striped tie, seated on a column with an Hermès bag", "(min-width: 900px) 50vw, 100vw", { eager: true } %}
-    {%- if heroLook %}{% set hc = heroLook.credit | credits %}{% if hc.items.length %}
-    <figcaption>{{ hc.items.slice(0, 4) | join(". ") }}.</figcaption>
+    {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer, burgundy shirt, and striped tie, one foot on a white column, with a black Hermès bag beside her", "(min-width: 900px) 56vw, 100vw", { eager: true } %}
+    {%- if heroLook %}{% set hp = heroLook.credit | creditPairs %}{% if hp.length %}
+    <figcaption><ul class="credit-strip">{% for p in hp %}{% if p.piece in ["Blazer", "Shirt", "Tie", "Bag"] %}<li><span>{{ p.piece }}</span> {{ p.maker }}</li>{% endif %}{% endfor %}</ul></figcaption>
     {%- endif %}{% endif %}
   </figure>
 </section>
 {% include "trusted.njk" %}
 
-<section class="band intro-home">
-  <div class="wrap name">
-    <h2>{{ copy.intro.title }}</h2>
-    <div class="prose">
-      {% for para in copy.intro.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+{%- set proof = looks.items | bySrc("/images/green-sweater-bag.jpg") %}
+<section class="philosophy">
+  <div class="wrap philo">
+    <h2 class="statement">{{ copy.philosophy.title }}</h2>
+    <div class="philo-body">
+      {% for para in copy.philosophy.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+    </div>
+    {%- if proof %}{% set pp = proof.credit | creditPairs %}
+    <figure class="philo-photo">
+      {% pic proof.src, "Halie in a green knit, opening a cream Gucci bag", "(min-width: 900px) 30vw, 70vw" %}
+      {% if pp.length %}<figcaption><dl class="credit-list">{% for p in pp %}<div><dt>{{ p.piece }}</dt><dd>{{ p.maker }}</dd></div>{% endfor %}</dl></figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="band dark looks-home" id="looks">
+  <div class="wrap">
+    <h2 class="looks-title">{{ copy.lookbookPreview.title }}</h2>
+    <div class="mosaic">
+    {%- for f in copy.lookbookPreview.looks %}{% set l = looks.items | bySrc(f.src) %}{% if l %}
+      <figure class="q{{ loop.index }}">
+        <a href="/lookbook/#{{ l.story }}">{% pic l.src, l.alt, "(min-width: 900px) " + ("46vw" if loop.first else "22vw") + ", " + ("92vw" if loop.first else "46vw") %}</a>
+        <figcaption><a href="/lookbook/#{{ l.story }}">{{ f.title }}</a></figcaption>
+      </figure>
+    {%- endif %}{% endfor %}
+      <div class="mosaic-note">
+        <p>{{ copy.lookbookPreview.text }}</p>
+        <a class="btn" href="/lookbook/">{{ copy.lookbookPreview.button }}</a>
+      </div>
     </div>
   </div>
 </section>
+{% include "testimonials.njk" %}
 
 <section class="band paper services-home" id="services">
   <div class="wrap svc">
     <div class="svc-head">
       <h2>{{ copy.servicesPreview.title }}</h2>
+      {% for para in copy.servicesPreview.intro.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
       <a class="btn ghost" href="/services/">{{ copy.servicesPreview.button }}</a>
     </div>
     <ul class="svc-list">
@@ -44,66 +71,53 @@ description: "Personal styling, wardrobe consulting, personal shopping, and occa
   </div>
 </section>
 
-{%- set proof = looks.items | bySrc("/images/green-sweater-bag.jpg") %}
-<section class="philosophy">
-  <div class="wrap philo">
-    <h2 class="statement">{{ copy.philosophy.title }}</h2>
-    <div class="philo-body">
-      {% for para in copy.philosophy.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
-    </div>
-    {%- if proof %}{% set pc = proof.credit | credits %}
-    <figure class="philo-photo">
-      {% pic proof.src, proof.alt, "(min-width: 900px) 30vw, 70vw" %}
-      <figcaption><span class="cap-title">In this look</span><ul class="credits">{% for c in pc.items %}<li>{{ c }}</li>{% endfor %}</ul></figcaption>
-    </figure>
-    {%- endif %}
-  </div>
-</section>
-
-<section class="band dark looks-home">
-  <div class="wrap">
-    <div class="split-head"><h2>{{ copy.lookbookPreview.title }}</h2><p>{{ copy.lookbookPreview.text }}</p></div>
-    <div class="trio">
-    {%- for s in ["/images/tosca.jpg", "/images/black-coat-steps.jpg", "/images/houndstooth-valentino.jpg"] %}{% set l = looks.items | bySrc(s) %}{% if l %}
-      <figure class="t{{ loop.index }}">
-        <a href="/lookbook/#{{ l.story }}">{% pic l.src, l.alt, "(min-width: 900px) 33vw, 80vw" %}</a>
-        <figcaption>{% for st in looks.stories %}{% if st.slug == l.story %}<span class="cap-title">{{ st.title }}</span>{% endif %}{% endfor %}{% if l.note %}<span>{{ l.note }}</span>{% endif %}</figcaption>
-      </figure>
-    {%- endif %}{% endfor %}
-    </div>
-    <p class="more"><a class="btn ghost" href="/lookbook/">{{ copy.lookbookPreview.button }}</a></p>
-  </div>
-</section>
-{% include "testimonials.njk" %}
-
 <section class="band halie-home" id="halie">
   <div class="wrap meet">
     <figure>{% pic "/images/halie-records.jpg", "Halie in a grey knit in front of shelves of vinyl records", "(min-width: 900px) 34vw, 86vw" %}</figure>
     <div>
       <h2>{{ copy.founder.title }}</h2>
-      <p class="lede">{{ copy.founder.text }}</p>
+      <p class="role">{{ copy.founder.role }}</p>
+      <div class="prose">{% for para in copy.founder.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}</div>
       <div class="actions"><a class="btn ghost" href="/about/">{{ copy.founder.button }}</a></div>
     </div>
   </div>
 </section>
 
-{%- set lead = notes.notes[0] %}
+{%- set feat = notes.notes | bySlugs(copy.edit.featured) %}{% set lead = feat[0] or notes.notes[0] %}
 <section class="band paper edit-home" id="edit">
   <div class="wrap">
-    <div class="split-head"><h2>{{ copy.edit.title }}</h2><p>{{ copy.edit.text }}</p></div>
+    <header class="edit-head">
+      <h2>{{ copy.edit.title }}</h2>
+      <p class="edit-tag">{{ copy.edit.tagline }}</p>
+      <p class="edit-sub">{{ copy.edit.text }}</p>
+    </header>
     <div class="edit-grid">
       <a class="edit-lead" href="/notes/{{ lead.slug }}/">
-        {% pic lead.image, "", "(min-width: 900px) 42vw, 100vw" %}
-        <span class="label">{{ lead.kicker }}</span>
-        <h3>{{ lead.title }}</h3>
+        {% pic lead.image, "", "(min-width: 900px) 26vw, 60vw" %}
+        <span class="edit-lead-text">
+          <span class="label">{{ lead.kicker }}</span>
+          <h3>{{ lead.title }}</h3>
+          <span class="deck">{{ lead.body | firstPara }}</span>
+          <span class="byline">By Halie Nicole</span>
+        </span>
       </a>
       <ul class="edit-list">
-      {%- for n in notes.notes.slice(1, 6) %}
+      {%- for n in feat.slice(1, 5) %}
         <li><a href="/notes/{{ n.slug }}/"><span class="label">{{ n.kicker }}</span><h3>{{ n.title }}</h3></a></li>
       {%- endfor %}
       </ul>
     </div>
-    <p class="more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
+    <p class="more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a></p>
+  </div>
+</section>
+
+<section class="urban-edit" id="urban-edit" aria-labelledby="ue-h">
+  <div class="wrap ue">
+    <h2 id="ue-h" class="ue-name">{{ site.substackName }}</h2>
+    <div>
+      <p class="ue-tag">{{ copy.newsletter.text }}</p>
+      <div class="actions"><a class="btn" href="{{ site.substack }}">{{ copy.newsletter.button }}</a></div>
+    </div>
   </div>
 </section>
 
@@ -112,7 +126,7 @@ description: "Personal styling, wardrobe consulting, personal shopping, and occa
     <h2>{{ copy.cta.title }}</h2>
     <div>
       <p>{{ copy.cta.lede }}</p>
-      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a></div>
+      <div class="actions"><a class="btn" href="/contact/">Request a consultation</a><a class="textlink" href="{{ site.instagram }}">{{ copy.cta.secondary }}</a></div>
     </div>
   </div>
 </section>

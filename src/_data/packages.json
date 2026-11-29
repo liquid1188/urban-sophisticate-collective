@@ -1,36 +1,36 @@
 {
- "intro": "Styling can take many forms, from a fresh perspective on your existing wardrobe to sourcing a completely new look. Halie recommends services according to your goals, the scope of the work, and your budget.",
- "note": "Fees are determined by the services required and the scope of each engagement. Your consultation is an opportunity to discuss the options and establish pricing before proceeding.",
+ "intro": "Whether you’re looking for a fresh pair of eyes on your existing wardrobe or a stylist to help you put together something entirely new, there are several ways to work with Halie.",
+ "note": "Styling fees depend on the scope of the engagement. Your initial conversation with Halie will establish the services that would be most useful and the associated cost.",
  "packages": [
   {
-   "name": "Initial consultation",
+   "name": "Consultation",
    "price": "",
    "for": "",
-   "body": "A conversation about your personal style, lifestyle, wardrobe, and the areas in which you’d appreciate some professional guidance."
+   "body": "A conversation about your tastes, your wardrobe, and what you’d like to accomplish."
   },
   {
-   "name": "Wardrobe review & color analysis",
+   "name": "Color analysis & wardrobe audit",
    "price": "",
    "for": "",
-   "body": "An assessment of your existing clothing, complementary colors, outfit combinations, and opportunities to expand or refine your wardrobe."
+   "body": "For the closet that has plenty of clothes but could use some new ideas."
   },
   {
    "name": "Personal shopping",
    "price": "",
    "for": "",
-   "body": "A selection of clothing and accessories sourced with your preferences, practical needs, and budget in mind. Shopping can take place in person or through individually prepared selections."
+   "body": "Individual selections from across vintage, high street, and high fashion, according to your budget and personal style."
   },
   {
    "name": "Event & photoshoot styling",
    "price": "",
    "for": "",
-   "body": "Dedicated wardrobe direction for an occasion, special event, or photography session, with consideration for the setting, accessories, and overall presentation."
+   "body": "Dedicated styling for a particular occasion, with consideration for the outfit, accessories, setting, and how it all comes together."
   },
   {
-   "name": "Seasonal styling & updates",
+   "name": "Seasonal edits",
    "price": "",
    "for": "",
-   "body": "Additional styling sessions to introduce new pieces, revisit existing combinations, or prepare your wardrobe for the coming season."
+   "body": "A fresh take on familiar favorites, new discoveries, and the pieces worth introducing for the season ahead."
   }
  ]
 }
