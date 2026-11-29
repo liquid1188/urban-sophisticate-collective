@@ -39,7 +39,10 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
 
 <section class="band dark looks-home" id="looks">
   <div class="wrap">
-    <h2 class="looks-title">{{ copy.lookbookPreview.title }}</h2>
+    <div class="looks-head">
+      <h2 class="looks-title">{{ copy.lookbookPreview.title }}</h2>
+      <div class="looks-note"><p>{{ copy.lookbookPreview.text }}</p><a class="btn" href="/lookbook/">{{ copy.lookbookPreview.button }}</a></div>
+    </div>
     <div class="mosaic">
     {%- for f in copy.lookbookPreview.looks %}{% set l = looks.items | bySrc(f.src) %}{% if l %}
       <figure class="q{{ loop.index }}">
@@ -47,10 +50,6 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
         <figcaption><a href="/lookbook/#{{ l.story }}">{{ f.title }}</a></figcaption>
       </figure>
     {%- endif %}{% endfor %}
-      <div class="mosaic-note">
-        <p>{{ copy.lookbookPreview.text }}</p>
-        <a class="btn" href="/lookbook/">{{ copy.lookbookPreview.button }}</a>
-      </div>
     </div>
   </div>
 </section>
