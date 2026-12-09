@@ -7,12 +7,12 @@ pagination:
 permalink: "/notes/{{ n.slug }}/"
 eleventyComputed:
   title: "{{ n.title | safe }}"
-  description: "{{ n.kicker | safe }}: {{ n.title | safe }}. From The Edit, by Halie Nicole of The Urban Sophisticate Collective."
+  description: "{{ n.kicker | safe }}: {{ n.title | safe }}. From The Urban Edit, by Halie Nicole of The Urban Sophisticate Collective."
 ---
 <article class="article">
   <div class="wrap article-grid">
     <header>
-      <p class="label"><a href="/notes/">The Edit</a> / {{ n.kicker }}</p>
+      <p class="label"><a href="/notes/">The Urban Edit</a> / {{ n.kicker }}</p>
       <h1>{{ n.title }}</h1>
       <p class="byline">By Halie Nicole</p>
     </header>
@@ -26,7 +26,7 @@ eleventyComputed:
 </article>
 <section class="band paper more-edit">
   <div class="wrap">
-    <div class="split-head"><h2>More from The Edit</h2><p><a class="textlink" href="/notes/">All of The Edit</a></p></div>
+    <div class="split-head"><h2>More from The Urban Edit</h2><p><a class="textlink" href="/notes/">All of The Urban Edit</a></p></div>
     <div class="notes">
     {%- for o in (notes.notes | without(n.slug)).slice(0, 4) %}
       <a class="note-card" href="/notes/{{ o.slug }}/">{% pic o.image, "", "(min-width: 900px) 24vw, 46vw" %}<span class="label">{{ o.kicker }}</span><h2>{{ o.title }}</h2></a>
