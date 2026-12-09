@@ -91,7 +91,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
       <p class="edit-sub">{{ copy.edit.text }}</p>
     </header>
     <div class="edit-grid">
-      <a class="edit-lead" href="/notes/{{ lead.slug }}/">
+      <a class="edit-lead" href="/notes/#{{ lead.slug }}">
         {% pic lead.image, "", "(min-width: 900px) 26vw, 60vw" %}
         <span class="edit-lead-text">
           <span class="label">{{ lead.kicker }}</span>
@@ -102,7 +102,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
       </a>
       <ul class="edit-list">
       {%- for n in feat.slice(1, 5) %}
-        <li><a href="/notes/{{ n.slug }}/"><span class="label">{{ n.kicker }}</span><h3>{{ n.title }}</h3></a></li>
+        <li><a href="/notes/#{{ n.slug }}"><span class="label">{{ n.kicker }}</span><h3>{{ n.title }}</h3></a></li>
       {%- endfor %}
       </ul>
     </div>

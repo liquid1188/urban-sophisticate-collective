@@ -1,36 +1,14 @@
 ---
-layout: base.njk
 pagination:
   data: notes.notes
   size: 1
   alias: n
 permalink: "/notes/{{ n.slug }}/"
-eleventyComputed:
-  title: "{{ n.title | safe }}"
-  description: "{{ n.kicker | safe }}: {{ n.title | safe }}. From The Urban Edit, by Halie Nicole of The Urban Sophisticate Collective."
+eleventyExcludeFromCollections: true
 ---
-<article class="article">
-  <div class="wrap article-grid">
-    <header>
-      <p class="label"><a href="/notes/">The Urban Edit</a> / {{ n.kicker }}</p>
-      <h1>{{ n.title }}</h1>
-      <p class="byline">By Halie Nicole</p>
-    </header>
-    <figure>{% pic n.image, "", "(min-width: 900px) 38vw, 100vw", { eager: true } %}</figure>
-    <div class="prose">
-      {% if n.q %}<blockquote class="pull">{{ n.q }}<cite>{{ n.asker }}</cite></blockquote>{% endif %}
-      {% for para in n.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
-      <p class="quiet-invite">Have a question about your own wardrobe? <a class="textlink" href="/contact/">Ask Halie</a></p>
-    </div>
-  </div>
-</article>
-<section class="band paper more-edit">
-  <div class="wrap">
-    <div class="split-head"><h2>More from The Urban Edit</h2><p><a class="textlink" href="/notes/">All of The Urban Edit</a></p></div>
-    <div class="notes">
-    {%- for o in (notes.notes | without(n.slug)).slice(0, 4) %}
-      <a class="note-card" href="/notes/{{ o.slug }}/">{% pic o.image, "", "(min-width: 900px) 24vw, 46vw" %}<span class="label">{{ o.kicker }}</span><h2>{{ o.title }}</h2></a>
-    {%- endfor %}
-    </div>
-  </div>
-</section>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ n.title }} | The Urban Edit</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.url }}/notes/#{{ n.slug }}">
+<meta http-equiv="refresh" content="0; url={{ ('/notes/#' + n.slug) | url }}">
+</head><body><p><a href="{{ ('/notes/#' + n.slug) | url }}">{{ n.title }}</a></p></body></html>

@@ -575,3 +575,28 @@ figcaption .credit-line { margin-top: .6rem; }
 .hero-photo .credit-line { margin-top: 0; }
 .dark .credit-line { color: var(--ivory); }
 .viewer-credits { font-family: var(--display); font-style: italic; font-size: 1.05rem; }
+
+/* The Urban Edit as one page: every piece shown whole, photograph and words side by side, sides alternating */
+.entries { display: grid; }
+.entry { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: clamp(2.4rem, 5.5vw, 4.5rem) 0; border-top: 1px solid var(--rule); scroll-margin-top: 6rem; }
+.entry:first-child { border-top: 0; padding-top: 0; }
+.entry[hidden] { display: none; }
+.entry figure { margin: 0; }
+.entry:nth-child(even):not(.plain) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.entry:nth-child(even):not(.plain) figure { order: 2; }
+.entry-text { max-width: 38rem; }
+.entry:nth-child(even):not(.plain) .entry-text { justify-self: end; }
+.entry h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.04; margin: .2em 0 .55em; text-wrap: balance; }
+.entry-text > p:not(.label) { font-size: 1.12rem; line-height: 1.7; margin: 0 0 1em; }
+.entry-text > p:last-child { margin-bottom: 0; }
+.entry.plain { grid-template-columns: 1fr; }
+.entry.plain .entry-text { max-width: 44rem; margin: 0 auto; padding-left: clamp(1.2rem, 3vw, 2.4rem); border-left: 2px solid var(--gold); }
+.entry-q { margin: 0 0 1.3rem; font-family: var(--display); font-style: italic; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.25; }
+.entry-q cite { display: block; margin-top: .5rem; font: 600 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.entry-q cite::before { content: "\2014\00a0"; color: var(--gold); }
+@media (max-width: 760px) {
+  .entry, .entry:nth-child(even):not(.plain) { grid-template-columns: 1fr; gap: 1.4rem; }
+  .entry:nth-child(even):not(.plain) figure { order: 0; }
+  .entry figure { max-width: 78%; }
+  .entry:nth-child(even):not(.plain) .entry-text { justify-self: start; }
+}
