@@ -20,6 +20,9 @@ collections:
         fields:
           - { name: intro, label: Intro, widget: text }
           - { name: note, label: Pricing note, widget: text }
+          - { name: contractsTitle, label: Contracts heading, required: false }
+          - { name: contractsIntro, label: Contracts intro, required: false }
+          - { name: contracts, label: Contracts, widget: list, required: false, fields: [ { name: name, label: Name }, { name: for, label: Who it's for, required: false }, { name: body, label: Description, widget: text }, { name: price, label: Price, required: false } ] }
           - { name: packages, label: Packages, widget: list, fields: [ { name: name, label: Name }, { name: price, label: Price (leave blank to show "Ask"), required: false }, { name: for, label: Who it's for }, { name: body, label: Description, widget: text } ] }
       - name: testimonials
         label: Client words

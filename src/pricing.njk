@@ -13,6 +13,16 @@ description: "Ways to work with Halie Nicole, personal stylist in Cincinnati: a 
       <li id="{{ p.name | slugify }}"><div><h2>{{ p.name }}</h2><p>{{ p.body }}</p>{% if p.price %}<p class="price">{{ p.price }}</p>{% endif %}</div></li>
     {%- endfor %}
     </ul>
+  </div>
+</section>
+<section class="band paper" id="contracts">
+  <div class="wrap">
+    <div class="split-head"><h2>{{ packages.contractsTitle }}</h2><p>{{ packages.contractsIntro }}</p></div>
+    <ul class="svc-list wide">
+    {%- for c in packages.contracts %}
+      <li id="{{ c.name | slugify }}"><div><h3>{{ c.name }}</h3>{% if c.for %}<p class="for">{{ c.for }}</p>{% endif %}<p>{{ c.body }}</p>{% if c.price %}<p class="price">{{ c.price }}</p>{% endif %}</div></li>
+    {%- endfor %}
+    </ul>
     <div class="pricing-note"><h2>Pricing</h2><div><p>{{ packages.note }}</p><p class="actions"><a class="btn" href="/contact/">Request a consultation</a></p></div></div>
   </div>
 </section>

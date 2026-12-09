@@ -32,5 +32,27 @@
    "for": "",
    "body": "A fresh take on familiar favorites, new discoveries, and the pieces worth introducing for the season ahead."
   }
+ ],
+ "contractsTitle": "Sophistication that fits your life.",
+ "contractsIntro": "Halie works on contract, for one occasion or for the whole year.",
+ "contracts": [
+  {
+   "name": "Individual contract",
+   "for": "For when you find yourself needing a quick wardrobe refresh.",
+   "body": "Wardrobe consultation, outfit selection, shopping assistance, and event-specific styling, one on one, for a wardrobe refresh that fits your life goals and events.",
+   "price": "Packages at $350+"
+  },
+  {
+   "name": "Annual contract",
+   "for": "For when your style consultation needs go beyond a singular event or life goal.",
+   "body": "Seasonal wardrobe planning, monthly consultations, shopping support, and on-call styling for special events, for one full year. Whatever the season or occasion, you are the most confident version of you.",
+   "price": "Packages at $1,200+"
+  },
+  {
+   "name": "Consultation add-on",
+   "for": "",
+   "body": "One more hour with Halie.",
+   "price": "$200"
+  }
  ]
 }
