@@ -568,3 +568,10 @@ html.desktop-view .foot-bottom { flex-direction: column; align-items: center; te
 .words .quotes p { margin: 0; text-indent: -.3em; padding-left: .3em; color: var(--ink); }
 .words .quotes cite { margin-top: 1rem; padding-left: .3em; font: 600 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .words .quotes cite::before { content: "\2014\00a0"; color: var(--gold); }
+
+/* Garment credits run as one line with commas, like a magazine caption */
+.credit-line { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.12rem; line-height: 1.35; color: var(--ink); text-wrap: pretty; }
+figcaption .credit-line { margin-top: .6rem; }
+.hero-photo .credit-line { margin-top: 0; }
+.dark .credit-line { color: var(--ivory); }
+.viewer-credits { font-family: var(--display); font-style: italic; font-size: 1.05rem; }

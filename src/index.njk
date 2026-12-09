@@ -15,7 +15,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
   <figure class="hero-photo">
     {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer, burgundy shirt, and striped tie, one foot on a white column, with a black Hermès bag beside her", "(min-width: 900px) 56vw, 100vw", { eager: true } %}
     {%- if heroLook %}{% set hp = heroLook.credit | creditPairs %}{% if hp.length %}
-    <figcaption><ul class="credit-strip">{% for p in hp %}{% if p.piece in ["Blazer", "Shirt", "Tie", "Bag"] %}<li><span>{{ p.piece }}</span> {{ p.maker }}</li>{% endif %}{% endfor %}</ul></figcaption>
+    <figcaption><p class="credit-line">{{ hp | creditLine(["Blazer", "Shirt", "Tie", "Bag"]) }}</p></figcaption>
     {%- endif %}{% endif %}
   </figure>
 </section>
@@ -31,7 +31,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
     {%- if proof %}{% set pp = proof.credit | creditPairs %}
     <figure class="philo-photo">
       {% pic proof.src, "Halie in a green knit, opening a cream Gucci bag", "(min-width: 900px) 30vw, 70vw" %}
-      {% if pp.length %}<figcaption><dl class="credit-list">{% for p in pp %}<div><dt>{{ p.piece }}</dt><dd>{{ p.maker }}</dd></div>{% endfor %}</dl></figcaption>{% endif %}
+      {% if pp.length %}<figcaption><p class="credit-line">{{ pp | creditLine }}</p></figcaption>{% endif %}
     </figure>
     {%- endif %}
   </div>

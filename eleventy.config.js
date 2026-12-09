@@ -77,6 +77,16 @@ export default function (eleventyConfig) {
     for (const m of MAKERS) { const i = e.indexOf(" " + m); if (i > 0) return { piece: e.slice(0, i), maker: e.slice(i + 1) }; }
     const i = e.indexOf(" "); return i > 0 ? { piece: e.slice(0, i), maker: e.slice(i + 1) } : { piece: e, maker: "" };
   };
+  // Credits as one line, the way a magazine caption runs them: "Banana Republic blazer, Target shirt, Hermès bag".
+  const lineOf = (pairs, only) => (pairs || []).filter((p) => !only || only.includes(p.piece)).map((p) => {
+    let piece = p.piece.charAt(0).toLowerCase() + p.piece.slice(1), maker = p.maker, aside = "";
+    const last = piece.lastIndexOf(", "); if (last > -1) piece = piece.slice(0, last) + " and " + piece.slice(last + 2); // "coat, hat, shoes" -> "coat, hat and shoes"
+    const c = maker.indexOf(", "); if (c > -1) { aside = " (" + maker.slice(c + 2) + ")"; maker = maker.slice(0, c); }      // "Mango, bought in Trevi" -> "Mango ... (bought in Trevi)"
+    if (maker === "Vintage") maker = "vintage";
+    return (maker ? maker + " " + piece : p.piece) + aside;
+  }).join(", ").replace(/^./, (ch) => ch.toUpperCase());
+  eleventyConfig.addFilter("creditLine", lineOf);
+  eleventyConfig.addFilter("setLine", (set) => lineOf((set || []).map(pair)));
   eleventyConfig.addFilter("creditPairs", (credit) => { const c = String(credit || ""); if (!c.includes(" · ")) return []; const parts = c.split(" · "), dot = parts[0].lastIndexOf(". "); if (dot >= 0) parts[0] = parts[0].slice(dot + 2); return parts.map((x) => x.trim()).filter(Boolean).map(pair); });
   // The lookbook is arranged by outfit. Photographs of one outfit sit together around a lead photograph and share one credit list;
   // a photograph with no credits of its own belongs to the outfit before it. Outfits with a single photograph are gathered into a looser row.
