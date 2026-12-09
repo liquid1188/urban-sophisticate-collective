@@ -1,3 +1,19 @@
 {
- "testimonials": []
+ "testimonials": [
+  {
+   "quote": "Halie has an unmatched gift for elevating my style while keeping it true to who I am. Whether for a gala or an everyday engagement, her selections make me feel confident, polished, and effortlessly sophisticated. She has become an indispensable part of how I present myself.",
+   "name": "Jessica",
+   "detail": ""
+  },
+  {
+   "quote": "Before I met Halie, I was adrift in mismatched clothes and an ignorance to what works for me. Thanks to her annual consultation process, I’m able to dress and feel more confident in myself and style.",
+   "name": "Samuel J.",
+   "detail": ""
+  },
+  {
+   "quote": "Halie always knows exactly what to wear for every occasion, right down to the accessories! She’s my go-to for events like weddings and even for putting together the perfect Sunday best. Even when I only have a vague idea of what I want, she brings the whole look together effortlessly, adding the perfect handbag, jewelry, and finishing touches. I always feel more confident in the outfits she helps me style. Highly recommend the individual contract!",
+   "name": "Stephanie",
+   "detail": ""
+  }
+ ]
 }

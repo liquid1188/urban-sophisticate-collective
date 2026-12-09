@@ -544,3 +544,11 @@ figcaption .credit-list { margin-top: .7rem; }
 @media (max-width: 900px) { .story-head { grid-template-columns: 1fr; } .story-head p { font-size: 1.25rem; } }
 @media (max-width: 900px) { .foot-bottom { flex-direction: column; align-items: center; text-align: center; } .util { justify-content: center; } .util .view-toggle { flex-basis: 100%; text-align: center; } }
 html.desktop-view .foot-bottom { flex-direction: column; align-items: center; text-align: center; } html.desktop-view .util { justify-content: center; } html.desktop-view .util .view-toggle { flex-basis: 100%; text-align: center; }
+
+/* Photographs carried over from the old site */
+.strip figure { margin: 0; }
+.name-side figure { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; max-width: 22rem; }
+@media (max-width: 760px) { .name-side figure { max-width: 16rem; } }
+.quotes { display: block; columns: 2; column-gap: clamp(2rem, 5vw, 4rem); }
+.quotes blockquote { break-inside: avoid; margin: 0 0 2.2rem; }
+@media (max-width: 900px) { .quotes { columns: 1; } }
