@@ -1,40 +1,40 @@
 {
- "intro": "Whether you’re looking for a fresh pair of eyes on your existing wardrobe or a stylist to help you put together something entirely new, there are several ways to work with Halie.",
- "note": "Styling fees depend on the scope of the engagement. Your initial conversation with Halie will establish the services that would be most useful and the associated cost.",
+ "intro": "From a single occasion to a full year of wardrobe counsel, there are several ways to engage Halie.",
+ "note": "Fees reflect the scope of the engagement. Your initial conversation with Halie will establish the services best suited to you and the associated cost.",
  "packages": [
   {
    "name": "Consultation",
    "price": "",
    "for": "",
-   "body": "A conversation about your tastes, your wardrobe, and what you’d like to accomplish."
+   "body": "A private conversation about your tastes, your wardrobe, and what you wish to accomplish."
   },
   {
    "name": "Color analysis & wardrobe audit",
    "price": "",
    "for": "",
-   "body": "For the closet that has plenty of clothes but could use some new ideas."
+   "body": "For the wardrobe that is well stocked but underused."
   },
   {
    "name": "Personal shopping",
    "price": "",
    "for": "",
-   "body": "Individual selections from across vintage, high street, and high fashion, according to your budget and personal style."
+   "body": "Individual selections across fine vintage, contemporary designers, and the established houses, chosen to your taste and your standards."
   },
   {
    "name": "Event & photoshoot styling",
    "price": "",
    "for": "",
-   "body": "Dedicated styling for a particular occasion, with consideration for the outfit, accessories, setting, and how it all comes together."
+   "body": "Dedicated styling for a particular occasion, with attention to the outfit, the accessories, the setting, and how it all comes together."
   },
   {
    "name": "Seasonal edits",
    "price": "",
    "for": "",
-   "body": "A fresh take on familiar favorites, new discoveries, and the pieces worth introducing for the season ahead."
+   "body": "A considered refresh for the season ahead. Familiar pieces reworked, and the additions worth making."
   }
  ],
  "contractsTitle": "Sophistication that fits your life.",
- "contractsIntro": "Halie works on contract, for one occasion or for the whole year.",
+ "contractsIntro": "Halie works by contract, for a single occasion or for the full year.",
  "contracts": [
   {
    "name": "Individual contract",
@@ -51,7 +51,7 @@
   {
    "name": "Consultation add-on",
    "for": "",
-   "body": "One more hour with Halie.",
+   "body": "An additional hour of consultation.",
    "price": "$200"
   }
  ]

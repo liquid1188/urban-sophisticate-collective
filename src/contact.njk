@@ -5,7 +5,7 @@ metaTitle: "Request a Styling Consultation | Halie Nicole"
 permalink: /contact/
 description: "Request a styling consultation with Halie Nicole of The Urban Sophisticate Collective, personal stylist in Cincinnati."
 ---
-<div class="wrap page-head"><h1>Let’s talk clothes.</h1><p class="lede">Tell Halie a little about yourself, what’s hanging in your closet, and what you’ve been wanting to do differently.</p><p class="lede-2">Whether you’ve got a particular occasion in mind or you’re simply ready for a fresh perspective, the conversation starts here.</p></div>
+<div class="wrap page-head"><h1>Begin the conversation.</h1><p class="lede">Tell Halie a little about yourself, your wardrobe, and what you would like it to do for you.</p><p class="lede-2">Whether you have a particular occasion in mind or are ready for a fresh perspective, it begins here.</p></div>
 <section class="band tight">
   <div class="wrap contact">
     {% if site.calendly %}
@@ -20,7 +20,7 @@ description: "Request a styling consultation with Halie Nicole of The Urban Soph
       <label for="f-service">I’m interested in</label>
       <select id="f-service" name="Interested in"><option>Personal styling</option><option>Wardrobe consulting</option><option>Personal shopping</option><option>Event styling</option><option>Photoshoot styling</option><option>Travel wardrobe planning</option><option>Something else</option></select>
       <label for="f-msg">What are you dressing for?</label>
-      <p class="form-hint" id="f-msg-hint">A new job, an upcoming event, an everyday wardrobe refresh, or a particular style you’ve been wanting to try.</p>
+      <p class="form-hint" id="f-msg-hint">A new position, an upcoming event, a wardrobe refresh, or a direction you have been considering.</p>
       <textarea id="f-msg" name="What I am dressing for" rows="6" aria-describedby="f-msg-hint"></textarea>
       <button class="btn" type="submit">{% if site.web3formsKey %}Send to Halie{% else %}Open an email draft{% endif %}</button>
       {% if site.web3formsKey %}<p class="form-note" data-result role="status" hidden></p>{% else %}<p class="form-note">This opens a draft in your own email app, addressed to Halie, with what you wrote above. Nothing is sent until you send it.</p><p class="form-note" data-sent role="status" hidden>Your email app should now be open with the draft. If nothing happened, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}

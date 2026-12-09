@@ -2,18 +2,18 @@
  "hero": {
   "eyebrow": "",
   "title": "Style with a point of view.",
-  "lede": "Personal styling and wardrobe consulting in Cincinnati, where vintage finds, high-street favorites, and designer pieces share a closet. For people who love clothes and those who would like to love getting dressed a little more.",
+  "lede": "Personal styling and wardrobe consulting in Cincinnati for professionals who expect their wardrobe to keep pace with their work. Fine tailoring, designer houses, and vintage of real quality, chosen with a practiced eye.",
   "primary": "Request a consultation",
   "secondary": "Explore the lookbook"
  },
  "cta": {
   "kicker": "Ready when you are",
   "title": "Be inspired by your own wardrobe.",
-  "lede": "If getting dressed has become the least interesting part of your day, we should probably talk.",
+  "lede": "If your wardrobe no longer reflects where you are in your career and your life, a conversation is the place to begin.",
   "secondary": "Say hello on Instagram"
  },
  "footer": {
-  "tagline": "Personal styling, wardrobe consulting, and a particular appreciation for getting dressed.",
+  "tagline": "Personal styling and wardrobe consulting for discerning professionals.",
   "location": "Cincinnati, Ohio · By appointment",
   "appointment": "by appointment.",
   "newsletterHeading": "The Urban Edit",
@@ -26,39 +26,39 @@
   "button": "Read The Urban Edit"
  },
  "philosophy": {
-  "title": "Dressing well does not require a hefty budget.",
-  "body": "If you believe that dressing well requires a hefty budget, think again. A true fashionista can look chic on any budget.\n\nThe key lies in understanding which fabrics and styles to choose and knowing where to source them."
+  "title": "Dressing well is a matter of discernment.",
+  "body": "A distinguished wardrobe rests on fabric, cut, and provenance, not on the size of a receipt.\n\nKnowing which pieces merit the investment, and where to find them, is the work of a practiced eye."
  },
  "servicesPreview": {
-  "title": "Let’s get dressed.",
-  "intro": "Maybe your closet is full and you still have nothing to wear. Maybe you’ve been eyeing a particular designer for years and don’t know where to start. Or perhaps you just want someone with a good eye to come shopping with you.\n\nThat’s where Halie comes in.",
+  "title": "A wardrobe equal to the life you lead.",
+  "intro": "Your calendar is full and your standards are high. Your wardrobe should meet both.\n\nWhether you are refining what you own, investing in a designer you have long admired, or preparing for an occasion that matters, Halie brings a considered eye to every decision.",
   "button": "Explore the styling experience",
   "items": [
    {
     "name": "Consultation",
-    "text": "A good conversation about clothes. What you love, what you never wear, and what you’d like to do differently."
+    "text": "A private conversation about how you dress, what you value, and what your wardrobe should accomplish."
    },
    {
     "name": "Color analysis & wardrobe audit",
-    "text": "Discover the colors that do you favors and the overlooked possibilities already hanging in your closet."
+    "text": "The shades that flatter you, and an honest appraisal of what already hangs in your closet."
    },
    {
     "name": "Personal shopping",
-    "text": "From vintage treasures to designer investments and high-street discoveries, Halie knows where to look and what to look for."
+    "text": "Designer investments, fine vintage, and well-made essentials, sourced to your taste and your standards."
    },
    {
     "name": "Event & photoshoot styling",
-    "text": "Opera night, weddings, branding shoots, and occasions that deserve more than a last-minute outfit."
+    "text": "Galas, weddings, opera nights, and portraits, dressed with care down to the last accessory."
    },
    {
     "name": "Seasonal edits",
-    "text": "New seasons, new combinations, and a fresh perspective on your favorite pieces."
+    "text": "Each season, a considered refresh. New combinations, and the few additions worth making."
    }
   ]
  },
  "lookbookPreview": {
   "title": "As worn by Halie.",
-  "text": "Halie blends custom, vintage, and street fashion to craft looks with personality.",
+  "text": "Custom, vintage, and designer pieces, brought together with a distinct point of view.",
   "button": "Inside the lookbook",
   "looks": [
    {
@@ -85,8 +85,8 @@
  },
  "founder": {
   "title": "Meet Halie Nicole.",
-  "role": "Founder, stylist & lover of the unconventional",
-  "body": "Halie first discovered her love of wardrobing while modeling, when putting together her own looks became as interesting as the photographs themselves.\n\nA collector of vintage and vinyl since 2008, she’s drawn to unusual pieces, beautifully constructed clothes, and the pleasure of putting things together that weren’t necessarily designed to go together.\n\nHer approach to styling extends from the high street to high fashion, with plenty of room for vintage and custom pieces in between.",
+  "role": "Founder & lead wardrobe consultant",
+  "body": "Halie’s eye for wardrobing was formed during her years as a model, when composing her own looks became as absorbing as the photographs themselves.\n\nA collector of vintage and vinyl since 2008, she is drawn to rare pieces, fine construction, and combinations that reward a second look.\n\nHer practice spans the high street and high fashion, with vintage and custom work in between.",
   "button": "A little more about Halie"
  },
  "edit": {

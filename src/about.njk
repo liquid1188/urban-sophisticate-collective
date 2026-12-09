@@ -3,15 +3,15 @@ layout: base.njk
 title: Halie Nicole
 metaTitle: "Halie Nicole | Cincinnati Personal Stylist"
 permalink: /about/
-description: "Meet Halie Nicole, founder of The Urban Sophisticate Collective, a personal styling and wardrobe consulting practice in Cincinnati."
+description: "Meet Halie Nicole, founder and lead wardrobe consultant of The Urban Sophisticate Collective, serving professionals in Cincinnati since 2019."
 ---
 <article class="profile">
   <div class="wrap profile-top">
-    <figure class="profile-lead">{% pic "/images/halie-lipstick-hero.jpg", "Halie applying red lipstick in a navy blazer and striped tie", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
+    <figure class="profile-lead">{% pic "/images/portfolio-throwback.jpg", "Studio portrait of Halie in a black ruffled jacket and red lipstick, hand raised to her collar", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
     <div class="profile-intro">
       <h1>Halie Nicole</h1>
-      <p class="role">Founder &amp; personal stylist</p>
-      <p class="lede">Halie blends custom, vintage, and street fashion to craft looks that reflect your style.</p>
+      <p class="role">Founder &amp; lead wardrobe consultant</p>
+      <p class="lede">Halie brings together custom, vintage, and designer pieces to build wardrobes for professionals with full calendars and high standards.</p>
       <div class="prose">
         <p>Her interest in wardrobing began during her modeling years, when she styled her own looks on set. What started there grew into an appreciation for unusual silhouettes, interesting fabrics, vintage pieces, custom designs, and the very different things that can happen when you put them together.</p>
       </div>
@@ -58,7 +58,7 @@ description: "Meet Halie Nicole, founder of The Urban Sophisticate Collective, a
   <div class="wrap">
     <div class="split-head"><h2>As worn by Halie.</h2><p>Halie blends custom, vintage, and street fashion to craft looks with personality.</p></div>
     <div class="strip">
-      {%- for s in ["/images/portfolio-throwback.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
+      {%- for s in ["/images/houndstooth-valentino.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
       <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>
       {%- endfor %}
     </div>
