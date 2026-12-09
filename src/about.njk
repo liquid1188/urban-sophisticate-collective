@@ -7,7 +7,7 @@ description: "Meet Halie Nicole, founder and lead wardrobe consultant of The Urb
 ---
 <article class="profile">
   <div class="wrap profile-top">
-    <figure class="profile-lead">{% pic "/images/portfolio-throwback.jpg", "Studio portrait of Halie in a black ruffled jacket and red lipstick, hand raised to her collar", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
+    <figure class="profile-lead">{% pic "/images/halie-lipstick-hero.jpg", "Halie applying red lipstick in a navy blazer and striped tie", "(min-width: 900px) 42vw, 100vw", { eager: true } %}</figure>
     <div class="profile-intro">
       <h1>Halie Nicole</h1>
       <p class="role">Founder &amp; lead wardrobe consultant</p>
@@ -58,7 +58,7 @@ description: "Meet Halie Nicole, founder and lead wardrobe consultant of The Urb
   <div class="wrap">
     <div class="split-head"><h2>As worn by Halie.</h2><p>Halie blends custom, vintage, and street fashion to craft looks with personality.</p></div>
     <div class="strip">
-      {%- for s in ["/images/houndstooth-valentino.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
+      {%- for s in ["/images/portfolio-throwback.jpg", "/images/notre-dame.jpg", "/images/black-coat-steps.jpg", "/images/yellow-dress-italy.jpg"] %}{% set l = looks.items | bySrc(s) %}
       <a href="/lookbook/#{{ l.story }}">{% pic s, l.alt, "(min-width: 900px) 24vw, 46vw" %}</a>
       {%- endfor %}
     </div>
