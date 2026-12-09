@@ -552,3 +552,10 @@ html.desktop-view .foot-bottom { flex-direction: column; align-items: center; te
 .quotes { display: block; columns: 2; column-gap: clamp(2rem, 5vw, 4rem); }
 .quotes blockquote { break-inside: avoid; margin: 0 0 2.2rem; }
 @media (max-width: 900px) { .quotes { columns: 1; } }
+
+/* Her own wordmark is the logo; the hanger and skyline runs as a banner across the top of the footer */
+.brand img { height: 52px; }
+@media (max-width: 900px) { .brand img { height: 42px; } }
+.foot-banner { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(2.2rem, 5vw, 3.5rem); }
+.foot-banner::before, .foot-banner::after { content: ""; flex: 1; height: 1px; background: rgba(201, 162, 77, .55); margin-bottom: 1px; }
+.foot-banner img { width: clamp(150px, 22vw, 240px); height: auto; }
