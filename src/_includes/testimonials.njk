@@ -1,10 +1,10 @@
 {% if testimonials.testimonials.length %}
-<section class="band">
+<section class="band words">
   <div class="wrap">
     <h2>Client words</h2>
     <div class="quotes">
     {%- for t in testimonials.testimonials %}
-      <blockquote>{{ t.quote }}<cite>{{ t.name }}{% if t.detail %}, {{ t.detail }}{% endif %}</cite></blockquote>
+      <blockquote><p>“{{ t.quote }}”</p><cite>{{ t.name }}{% if t.detail %}, {{ t.detail }}{% endif %}</cite></blockquote>
     {%- endfor %}
     </div>
   </div>

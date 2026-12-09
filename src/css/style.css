@@ -559,3 +559,12 @@ html.desktop-view .foot-bottom { flex-direction: column; align-items: center; te
 .foot-banner { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(2.2rem, 5vw, 3.5rem); }
 .foot-banner::before, .foot-banner::after { content: ""; flex: 1; height: 1px; background: rgba(201, 162, 77, .55); margin-bottom: 1px; }
 .foot-banner img { width: clamp(150px, 22vw, 240px); height: auto; }
+
+/* Client words: each one in quotation marks, under a short gold rule, name in small capitals */
+.words h2 { margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem); }
+.words .quotes { column-gap: clamp(2.5rem, 6vw, 5rem); }
+.words .quotes blockquote { margin: 0 0 2.8rem; padding-top: 1.3rem; position: relative; font-size: clamp(1.35rem, 1.9vw, 1.6rem); line-height: 1.32; font-style: italic; }
+.words .quotes blockquote::before { content: ""; position: absolute; left: 0; top: 0; width: 3rem; height: 2px; background: var(--gold); }
+.words .quotes p { margin: 0; text-indent: -.3em; padding-left: .3em; color: var(--ink); }
+.words .quotes cite { margin-top: 1rem; padding-left: .3em; font: 600 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.words .quotes cite::before { content: "\2014\00a0"; color: var(--gold); }
