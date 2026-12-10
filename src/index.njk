@@ -38,22 +38,6 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
   </div>
 </section>
 
-<section class="band dark looks-home" id="looks">
-  <div class="wrap">
-    <div class="looks-head">
-      <h2 class="looks-title">{{ copy.lookbookPreview.title }}</h2>
-      <div class="looks-note"><p>{{ copy.lookbookPreview.text }}</p><a class="btn" href="/lookbook/">{{ copy.lookbookPreview.button }}</a></div>
-    </div>
-    <div class="mosaic">
-    {%- for f in copy.lookbookPreview.looks %}{% set l = looks.items | bySrc(f.src) %}{% if l %}
-      <figure class="q{{ loop.index }}">
-        <a href="/lookbook/#{{ l.story }}">{% pic l.src, l.alt, "(min-width: 900px) " + ("46vw" if loop.first else "22vw") + ", " + ("92vw" if loop.first else "46vw") %}</a>
-        <figcaption><a href="/lookbook/#{{ l.story }}">{{ f.title }}</a></figcaption>
-      </figure>
-    {%- endif %}{% endfor %}
-    </div>
-  </div>
-</section>
 {% include "testimonials.njk" %}
 
 <section class="band paper services-home" id="services">
@@ -85,47 +69,18 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
 
 {%- set post = substack[0] %}
 {%- if post %}
-<section class="band latest" id="urban-edit" aria-labelledby="latest-h">
+<section class="band tight latest" id="urban-edit" aria-labelledby="latest-h">
   <div class="wrap latest-in">
+    {% if post.image %}<a class="latest-photo" href="{{ post.link }}" tabindex="-1" aria-hidden="true"><img src="{{ post.photo or post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
     <div class="latest-text">
       <p class="label">The Urban Edit · {{ post.date }}</p>
-      <h2 id="latest-h"><a href="/urban-edit/">{{ post.title }}</a></h2>
+      <h2 id="latest-h"><a href="{{ post.link }}">{{ post.title }}</a></h2>
       {% if post.subtitle %}<p class="latest-sub">{{ post.subtitle }}</p>{% endif %}
-      <p>{{ post.paras[0] }}</p>
-      <p class="more"><a class="btn" href="{{ post.link }}">Read the piece</a><a class="textlink" href="/urban-edit/">All of The Urban Edit</a></p>
     </div>
-    {% if post.image %}<a class="latest-photo" href="{{ post.link }}"><img src="{{ post.photo or post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+    <p class="latest-go"><a class="btn" href="{{ post.link }}">Read the piece</a><a class="textlink" href="/urban-edit/">All of The Urban Edit</a></p>
   </div>
 </section>
 {%- endif %}
-
-{%- set feat = notes.notes | bySlugs(copy.edit.featured) %}{% set lead = feat[0] or notes.notes[0] %}
-<section class="band paper edit-home" id="edit">
-  <div class="wrap">
-    <header class="edit-head">
-      <h2>{{ copy.edit.title }}</h2>
-      <p class="edit-tag">{{ copy.edit.tagline }}</p>
-      <p class="edit-sub">{{ copy.edit.text }}</p>
-    </header>
-    <div class="edit-grid">
-      <a class="edit-lead" href="/notes/#{{ lead.slug }}">
-        {% pic lead.image, "", "(min-width: 900px) 26vw, 60vw" %}
-        <span class="edit-lead-text">
-          <span class="label">{{ lead.kicker }}</span>
-          <h3>{{ lead.title }}</h3>
-          <span class="deck">{{ lead.body | firstPara }}</span>
-          <span class="byline">By Halie Nicole</span>
-        </span>
-      </a>
-      <ul class="edit-list">
-      {%- for n in feat.slice(1, 5) %}
-        <li><a href="/notes/#{{ n.slug }}"><span class="label">{{ n.kicker }}</span><h3>{{ n.title }}</h3></a></li>
-      {%- endfor %}
-      </ul>
-    </div>
-    <p class="more edit-more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a></p>
-  </div>
-</section>
 
 <section class="invite">
   <div class="wrap invite-in">

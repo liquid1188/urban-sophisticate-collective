@@ -709,3 +709,18 @@ figcaption .credit-line { margin-top: .6rem; }
   .outfit.k5.flip .m1, .outfit.k5.flip .m3 { grid-column: 1 / span 3; } .outfit.k5.flip .m2, .outfit.k5.flip .m4 { grid-column: 4 / span 3; }
   .outfit.k5.flip .o-credits { grid-column: 1 / span 5; padding-left: 0; }
 }
+
+/* Home, pared back: the services heading stays where it is set; the Urban Edit teaser is one low row */
+.services-home .svc-head { position: static; }
+.latest-in { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.latest-in::before, .latest-in::after { content: ""; grid-column: 1 / -1; height: 1px; background: var(--rule); }
+.latest-in::before { margin-bottom: clamp(.2rem, 1vw, .8rem); } .latest-in::after { margin-top: clamp(.2rem, 1vw, .8rem); }
+.latest h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.08; margin: .2em 0 .3em; }
+.latest-sub { margin: 0; }
+.latest-photo img { aspect-ratio: 3 / 2; }
+.latest-go { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; margin: 0; }
+@media (max-width: 900px) {
+  .latest-in { grid-template-columns: 7rem minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+  .latest-photo { order: 0; } .latest-photo img { aspect-ratio: 1; }
+  .latest-go { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; }
+}
