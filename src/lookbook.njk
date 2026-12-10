@@ -23,7 +23,7 @@ closing: "Halie does this for other people’s wardrobes, too."
     {%- set firstOutfit = true %}
     {%- for b in blocks %}
     {%- if b.type == "outfit" %}
-    <div class="outfit k{{ b.rest.length if b.rest.length < 5 else 'n' }}{% if n is even %} flip{% endif %}">
+    <div class="outfit k{{ b.rest.length if b.rest.length < 6 else 'n' }}{% if n is even %} flip{% endif %}">
       <figure class="o-lead">{{ look(b.lead, "(min-width: 900px) 46vw, 92vw", b.title or s.title, b.set) }}</figure>
       <div class="o-credits">
         {% if b.title %}<p class="o-title">{{ b.title }}</p>{% endif %}
