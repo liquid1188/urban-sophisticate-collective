@@ -10,5 +10,5 @@ eleventyExcludeFromCollections: true
 <html lang="en"><head><meta charset="utf-8"><title>{{ n.title }} | The Urban Edit</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{{ site.url }}/notes/#{{ n.slug }}">
-<meta http-equiv="refresh" content="0; url={{ ('/notes/#' + n.slug) | url }}">
-</head><body><p><a href="{{ ('/notes/#' + n.slug) | url }}">{{ n.title }}</a></p></body></html>
+<meta http-equiv="refresh" content="0; url=/notes/#{{ n.slug }}">
+</head><body><p><a href="/notes/#{{ n.slug }}">{{ n.title }}</a></p></body></html>
