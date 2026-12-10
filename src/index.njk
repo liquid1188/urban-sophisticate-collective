@@ -13,7 +13,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
     <div class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/lookbook/">{{ copy.hero.secondary }}</a></div>
   </div>
   <figure class="hero-photo">
-    {% pic "/images/halie-column-hero.jpg", "Halie in a navy blazer, burgundy shirt, and striped tie, one foot on a white column, with a black Hermès bag beside her", "(min-width: 900px) 56vw, 100vw", { eager: true } %}
+    {% pic "/images/halie-hero-stride.jpg", "Halie mid-stride in a navy double-breasted blazer, burgundy shirt, striped tie, and cream trousers, carrying a black Hermès bag", "(min-width: 900px) 56vw, 100vw", { eager: true } %}
     {%- if heroLook %}{% set hp = heroLook.credit | creditPairs %}{% if hp.length %}
     <figcaption><p class="credit-line">{{ hp | creditLine(["Blazer", "Shirt", "Tie", "Bag"]) }}</p></figcaption>
     {%- endif %}{% endif %}

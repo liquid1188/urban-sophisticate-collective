@@ -676,3 +676,14 @@ figcaption .credit-line { margin-top: .6rem; }
 .words > .wrap > h2::after { content: ""; display: block; width: 3.5rem; height: 2px; background: var(--gold); margin: .5em auto 0; }
 
 .foot-banner a { display: block; line-height: 0; transition: opacity .25s ease; } .foot-banner a:hover { opacity: .78; }
+
+/* Hero photograph: full figure, head to loafers, on the studio backdrop */
+.hero-photo { background: #e9edf3; }
+.hero-photo img { object-position: 50% 50%; }
+@media (max-width: 900px) { .hero-photo { aspect-ratio: 3 / 4; max-height: 84svh; } }
+/* Headline in two or three lines, so the whole hero (both buttons, the figure down to her loafers) fits a laptop screen */
+@media (min-width: 901px) {
+  .hero { min-height: 0; height: min(calc(100svh - 74px), 900px); }
+  .hero h1 { font-size: clamp(2.9rem, min(5.4vw, 9.2svh), 5.4rem); max-width: 12ch; }
+  .hero .actions { flex-wrap: wrap; }
+}
