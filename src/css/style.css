@@ -604,3 +604,11 @@ figcaption .credit-line { margin-top: .6rem; }
 /* Halie page: one portrait, with the whole biography beside it */
 .profile-top { align-items: center; }
 @media (min-width: 901px) { .profile-lead { position: sticky; top: 6rem; align-self: start; } }
+
+/* Home page close: the Substack link sits with The Urban Edit, and the sign-off is centered so it does not repeat the heading-left sections above it */
+.edit-more { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; }
+.invite-in { display: block; text-align: center; }
+.invite-in::before { content: ""; display: block; width: 3.5rem; height: 2px; background: var(--gold); margin: 0 auto clamp(1.6rem, 3vw, 2.4rem); }
+.invite h2 { max-width: 13ch; margin: 0 auto; font-size: clamp(3rem, 7.6vw, 6.6rem); line-height: .94; text-wrap: balance; }
+.invite-in > div { max-width: 34rem; margin: clamp(1.4rem, 3vw, 2.2rem) auto 0; }
+.invite .actions { justify-content: center; }

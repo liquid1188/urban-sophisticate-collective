@@ -106,17 +106,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
       {%- endfor %}
       </ul>
     </div>
-    <p class="more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a></p>
-  </div>
-</section>
-
-<section class="urban-edit" id="urban-edit" aria-labelledby="ue-h">
-  <div class="wrap ue">
-    <h2 id="ue-h" class="ue-name">{{ site.substackName }} on Substack</h2>
-    <div>
-      <p class="ue-tag">{{ copy.newsletter.text }}</p>
-      <div class="actions"><a class="btn" href="{{ site.substack }}">{{ copy.newsletter.button }}</a></div>
-    </div>
+    <p class="more edit-more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
   </div>
 </section>
 
