@@ -1,13 +1,13 @@
 ---
 layout: base.njk
-title: The Urban Edit
-metaTitle: "The Urban Edit | Style Notes by Halie Nicole"
+title: Style Notes
+metaTitle: "Style Notes | Halie Nicole on What to Wear"
 permalink: /notes/
-description: "The Urban Edit: Halie Nicole’s running commentary on what to wear, what to pass over, and what the runways are doing. From The Urban Sophisticate Collective."
+description: "Style Notes: Halie Nicole’s running commentary on what to wear, what to pass over, and what the runways are doing. From The Urban Sophisticate Collective."
 ---
 {%- set feat = notes.notes | bySlugs(copy.edit.featured) %}
 {%- set ordered = feat.concat(notes.notes | notIn(copy.edit.featured)) if feat.length else notes.notes %}
-<div class="wrap page-head"><h1>The Urban Edit</h1>
+<div class="wrap page-head"><h1>Style Notes</h1>
   <p class="lede">Halie’s running commentary on what to wear, what to pass over, and what the runways are doing.</p>
   <p class="byline">Brief, opinionated, and written by Halie Nicole.</p>
   <div class="cats" role="group" aria-label="Show one kind of piece"><button type="button" data-cat="" aria-pressed="true">Everything</button>{% for k in notes.notes | kickers %}<button type="button" data-cat="{{ k }}" aria-pressed="false">{{ k }}</button>{% endfor %}</div>
@@ -29,8 +29,13 @@ description: "The Urban Edit: Halie Nicole’s running commentary on what to wea
 </section>
 {%- set clips = reels.items | live %}{% if clips.length %}
 <section class="band paper" id="reels">
-  <div class="wrap">
-    <div class="split-head"><h2>Notes from the runway, on video</h2><p><a class="textlink" href="{{ site.instagram }}">More on Instagram</a></p></div>
+  <div class="wrap reel-wrap{% if clips.length == 1 %} solo{% endif %}">
+    <div class="reel-head">
+      <p class="label">On video</p>
+      <h2>Notes from the runway.</h2>
+      {% if clips.length == 1 %}<p class="reel-note"><strong>{{ clips[0].title }}.</strong> {{ clips[0].note }}</p>{% endif %}
+      <p class="more"><a class="btn ghost" href="{{ site.instagram }}">More on Instagram</a></p>
+    </div>
     <div class="reels">
     {%- for r in clips %}
       <figure><video controls preload="none" poster="{{ r.poster }}" playsinline aria-label="{{ r.title }}"><source src="{{ r.src }}" type="video/mp4"></video><figcaption><strong>{{ r.title }}</strong> {{ r.note }}</figcaption></figure>
@@ -42,13 +47,12 @@ description: "The Urban Edit: Halie Nicole’s running commentary on what to wea
 <section class="band dark" id="substack">
   <div class="wrap substack">
     <div>
-      <h2 class="ue-name">{{ site.substackName }} on Substack</h2>
-      <p class="lede">{{ copy.newsletter.lede }}</p>
-      <p>{{ copy.newsletter.text }}</p>
-      <a class="btn" href="{{ site.substack }}">{{ copy.newsletter.button }}</a>
+      <h2 class="ue-name">{{ site.substackName }}</h2>
+      <p class="lede">For the longer read, Halie writes The Urban Edit on Substack.</p>
+      <a class="btn" href="/urban-edit/">Read The Urban Edit</a>
     </div>
     {%- if substack.length %}
-    <ul class="posts">{% for p in substack %}<li><a href="{{ p.link }}"><span class="label">{{ p.date }}</span><strong>{{ p.title }}</strong><span>{{ p.summary }}</span></a></li>{% endfor %}</ul>
+    <ul class="posts with-photos">{% for p in substack.slice(0, 3) %}<li><a href="{{ p.link }}">{% if p.image %}<img src="{{ p.photo or p.image }}" alt="" loading="lazy" decoding="async">{% endif %}<span class="post-text"><span class="label">{{ p.date }}</span><strong>{{ p.title }}</strong><span>{{ p.subtitle }}</span></span></a></li>{% endfor %}</ul>
     {%- endif %}
   </div>
 </section>

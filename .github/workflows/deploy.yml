@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"   # every six hours, so a new post on The Urban Edit reaches the site the same day
 concurrency:
   group: pages
   cancel-in-progress: true

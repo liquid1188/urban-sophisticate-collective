@@ -28,6 +28,8 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;"
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
+  // featured images copied from The Urban Edit's feed (see src/_data/substack.js) go out with the site
+  eleventyConfig.on("eleventy.after", ({ dir }) => { if (fs.existsSync(".cache/substack")) fs.cpSync(".cache/substack", path.join(dir.output, "img", "substack"), { recursive: true }); });
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/admin": "admin", "src/images": "images", "src/video": "video" });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));

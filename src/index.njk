@@ -82,6 +82,22 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
   </div>
 </section>
 
+{%- set post = substack[0] %}
+{%- if post %}
+<section class="band latest" id="urban-edit" aria-labelledby="latest-h">
+  <div class="wrap latest-in">
+    <div class="latest-text">
+      <p class="label">The Urban Edit · {{ post.date }}</p>
+      <h2 id="latest-h"><a href="/urban-edit/">{{ post.title }}</a></h2>
+      {% if post.subtitle %}<p class="latest-sub">{{ post.subtitle }}</p>{% endif %}
+      <p>{{ post.paras[0] }}</p>
+      <p class="more"><a class="btn" href="{{ post.link }}">Read the piece</a><a class="textlink" href="/urban-edit/">All of The Urban Edit</a></p>
+    </div>
+    {% if post.image %}<a class="latest-photo" href="{{ post.link }}"><img src="{{ post.photo or post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+  </div>
+</section>
+{%- endif %}
+
 {%- set feat = notes.notes | bySlugs(copy.edit.featured) %}{% set lead = feat[0] or notes.notes[0] %}
 <section class="band paper edit-home" id="edit">
   <div class="wrap">
@@ -106,7 +122,7 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
       {%- endfor %}
       </ul>
     </div>
-    <p class="more edit-more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a><a class="textlink" href="{{ site.substack }}">{{ site.substackName }} on Substack</a></p>
+    <p class="more edit-more"><a class="btn ghost" href="/notes/">{{ copy.edit.button }}</a></p>
   </div>
 </section>
 

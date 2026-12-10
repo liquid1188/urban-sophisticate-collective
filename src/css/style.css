@@ -612,3 +612,67 @@ figcaption .credit-line { margin-top: .6rem; }
 .invite h2 { max-width: 13ch; margin: 0 auto; font-size: clamp(3rem, 7.6vw, 6.6rem); line-height: .94; text-wrap: balance; }
 .invite-in > div { max-width: 34rem; margin: clamp(1.4rem, 3vw, 2.2rem) auto 0; }
 .invite .actions { justify-content: center; }
+
+/* The Urban Edit: her Substack, read from its feed. The newest piece runs large, the next four beside their photographs */
+.dispatches { display: grid; }
+.dispatch { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4.5vw, 4.5rem); align-items: start; padding: clamp(2.4rem, 5.5vw, 4.5rem) 0; border-top: 1px solid var(--rule); }
+.dispatch.lead { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+.dispatch-photo { display: block; overflow: hidden; background: var(--bone); }
+.dispatch-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
+.dispatch.lead .dispatch-photo img { aspect-ratio: 16 / 8; }
+.dispatch-photo:hover img { transform: scale(1.02); }
+.dispatch h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.06; margin: .25em 0 .4em; text-wrap: balance; }
+.dispatch h2 a, .latest h2 a { color: inherit; text-decoration: none; }
+.dispatch h2 a:hover, .latest h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.dispatch.lead h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1; max-width: 18ch; }
+.dispatch.lead .dispatch-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.dispatch-sub, .latest-sub { font-family: var(--display); font-style: italic; font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.25; margin: 0 0 1rem; color: var(--ink-2); }
+.dispatch-body > p:not(.more) { font-size: 1.08rem; line-height: 1.7; margin: 0 0 1em; }
+.dispatch.lead .dispatch-body { padding-top: 1.6rem; }
+.archive { margin-top: clamp(1rem, 3vw, 2rem); }
+.archive summary { list-style: none; cursor: pointer; } .archive summary::-webkit-details-marker { display: none; }
+.archive[open] summary { display: none; }
+.archive-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.archive-list a { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.archive-list img { width: 7rem; aspect-ratio: 4 / 3; object-fit: cover; }
+.archive-list strong { display: block; font: 500 1.45rem/1.15 var(--display); } .archive-list em { display: block; color: var(--ink-2); }
+/* Home: the newest Urban Edit piece, photograph on the right */
+.latest-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.latest h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.02; margin: .25em 0 .35em; text-wrap: balance; }
+.latest-photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+@media (max-width: 900px) {
+  .dispatch, .latest-in { grid-template-columns: 1fr; }
+  .dispatch.lead .dispatch-text { display: block; }
+  .dispatch.lead .dispatch-photo img, .dispatch-photo img { aspect-ratio: 4 / 3; }
+  .latest-photo { order: -1; }
+}
+
+/* Style Notes page: the reel sits beside its heading; the Urban Edit teaser shows each post's photograph */
+.reel-wrap { display: grid; gap: clamp(1.6rem, 4vw, 3rem); }
+.reel-head h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1; font-style: italic; font-weight: 400; margin: .2em 0 .4em; }
+.reel-note { font-size: 1.12rem; max-width: 30rem; }
+@media (min-width: 761px) {
+  .reel-wrap.solo { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(2.5rem, 7vw, 6.5rem); }
+  .reel-wrap.solo .reels { order: -1; display: block; max-width: 320px; justify-self: end; width: 100%; }
+  .reel-wrap.solo .reels figcaption { display: none; }
+}
+.posts.with-photos a { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; }
+.posts.with-photos img { width: 6.5rem; aspect-ratio: 1; object-fit: cover; display: block; }
+.posts.with-photos .post-text { display: block; } .posts.with-photos .post-text > * { display: block; }
+
+/* Home page: headings change sides from one section to the next (left, right, beneath, centered) instead of all sitting on the left */
+@media (min-width: 901px) {
+  .philo .statement { grid-column: 6 / 13; grid-row: 1; align-self: end; }
+  .philo-body { grid-column: 6 / 12; grid-row: 2; }
+  .philo-photo { grid-column: 1 / 5; grid-row: 1 / span 2; }
+  .looks-home > .wrap { display: flex; flex-direction: column-reverse; }
+  .looks-home .looks-head { flex-direction: row-reverse; align-items: flex-start; margin: clamp(2rem, 4vw, 3.2rem) 0 0; }
+  .looks-home .looks-title { font-size: clamp(3rem, 6vw, 5.4rem); line-height: .95; text-align: right; }
+  .edit-home .edit-head { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .edit-home .edit-head h2 { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+  .edit-home .edit-tag, .edit-home .edit-sub { grid-column: 1; }
+}
+.words > .wrap > h2 { text-align: center; font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); }
+.words > .wrap > h2::after { content: ""; display: block; width: 3.5rem; height: 2px; background: var(--gold); margin: .5em auto 0; }
+
+.foot-banner a { display: block; line-height: 0; transition: opacity .25s ease; } .foot-banner a:hover { opacity: .78; }

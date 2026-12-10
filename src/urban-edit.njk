@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: The Urban Edit
+metaTitle: "The Urban Edit | Halie Nicole on Substack"
+permalink: /urban-edit/
+description: "The Urban Edit is Halie Nicole’s Substack: runway statements, the great houses, and what belongs in your wardrobe. New pieces appear here as she publishes them."
+---
+<div class="wrap page-head ue-head">
+  <h1>The Urban Edit</h1>
+  <p class="lede">Your insider’s guide to what’s next, what’s making noise, and what actually works.</p>
+  <p class="byline">Written by Halie Nicole and published on Substack. New pieces appear here as she posts them.</p>
+  <p class="actions"><a class="btn" href="{{ site.substack }}/subscribe">Subscribe on Substack</a></p>
+</div>
+{%- if substack.length %}
+<section class="band tight">
+  <div class="wrap dispatches">
+  {%- for p in substack.slice(0, 5) %}
+    <article class="dispatch{% if loop.first %} lead{% endif %}">
+      {% if p.image %}<a class="dispatch-photo" href="{{ p.link }}" tabindex="-1" aria-hidden="true"><img src="{{ p.photo or p.image }}" alt=""{% if not loop.first %} loading="lazy"{% endif %} decoding="async"></a>{% endif %}
+      <div class="dispatch-text">
+        <div class="dispatch-headline">
+          <p class="label"><time datetime="{{ p.iso }}">{{ p.date }}</time></p>
+          <h2><a href="{{ p.link }}">{{ p.title }}</a></h2>
+          {% if p.subtitle %}<p class="dispatch-sub">{{ p.subtitle }}</p>{% endif %}
+        </div>
+        <div class="dispatch-body">
+          {% for para in p.paras %}<p>{{ para }}</p>{% endfor %}
+          <p class="more"><a class="btn ghost" href="{{ p.link }}">Read more</a></p>
+        </div>
+      </div>
+    </article>
+  {%- endfor %}
+  </div>
+  {%- if substack.length > 5 %}
+  <div class="wrap">
+    <details class="archive">
+      <summary><span class="btn">Read more from the archive</span></summary>
+      <ul class="archive-list">
+      {%- for p in substack.slice(5) %}
+        <li><a href="{{ p.link }}">{% if p.image %}<img src="{{ p.photo or p.image }}" alt="" loading="lazy" decoding="async">{% endif %}<span><span class="label">{{ p.date }}</span><strong>{{ p.title }}</strong>{% if p.subtitle %}<em>{{ p.subtitle }}</em>{% endif %}</span></a></li>
+      {%- endfor %}
+      </ul>
+    </details>
+  </div>
+  {%- endif %}
+</section>
+{%- else %}
+<section class="band tight"><div class="wrap"><p class="lede">Read The Urban Edit on <a href="{{ site.substack }}">Substack</a>.</p></div></section>
+{%- endif %}

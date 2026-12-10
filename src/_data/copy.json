@@ -90,10 +90,10 @@
   "button": "A little more about Halie"
  },
  "edit": {
-  "title": "The Urban Edit",
-  "tagline": "What’s next, what’s loud, and what’s worth wearing.",
-  "text": "Runway commentary, styling advice, outfit inspiration, and the occasional unpopular opinion. Halie has a few.",
-  "button": "Read The Urban Edit",
+  "title": "Style Notes",
+  "tagline": "Opinions, answers, and outfits, in brief.",
+  "text": "Styling advice, outfit inspiration, and the occasional unpopular opinion. Halie has a few.",
+  "button": "Read the Style Notes",
   "featured": [
    "black-to-an-event",
    "capsule-wardrobe",

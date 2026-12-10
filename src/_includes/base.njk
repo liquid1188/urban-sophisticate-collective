@@ -30,7 +30,8 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/services/"{% if page.url in ['/services/', '/pricing/', '/events/', '/clients/'] %} aria-current="page"{% endif %}>Services</a>
       <a href="/lookbook/"{% if page.url == '/lookbook/' %} aria-current="page"{% endif %}>Lookbook</a>
-      <a href="/notes/"{% if '/notes' in page.url %} aria-current="page"{% endif %}>The Urban Edit</a>
+      <a href="/notes/"{% if '/notes' in page.url %} aria-current="page"{% endif %}>Style Notes</a>
+      <a href="/urban-edit/"{% if page.url == '/urban-edit/' %} aria-current="page"{% endif %}>The Urban Edit</a>
       <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>Halie</a>
       <a class="btn small" href="/contact/">Request a consultation</a>
     </nav>
@@ -49,7 +50,7 @@
 </section>
 {% endif %}
 <footer class="site-foot">
-  <div class="wrap foot-banner" aria-hidden="true"><img src="/images/brand/mark-gold.svg" alt="" width="300" height="120" loading="lazy"></div>
+  <div class="wrap foot-banner"><a href="/" aria-label="The Urban Sophisticate Collective home"><img src="/images/brand/mark-gold.svg" alt="" width="300" height="120" loading="lazy"></a></div>
   <div class="wrap foot-top">
     <div class="fbrand">
       <a href="/" aria-label="The Urban Sophisticate Collective home"><img class="foot-logo" src="/images/brand/wordmark-light.png?v=2" alt="The Urban Sophisticate Collective" width="528" height="149" loading="lazy"></a>
@@ -63,7 +64,8 @@
       <a href="/events/">Events and photoshoots</a>
       <a href="/clients/">Who we style</a>
       <a href="/lookbook/">Lookbook</a>
-      <a href="/notes/">The Urban Edit</a>
+      <a href="/notes/">Style Notes</a>
+      <a href="/urban-edit/">The Urban Edit</a>
       <a href="/about/">Halie</a>
       <a href="/contact/">Request a consultation</a>
     </nav>
