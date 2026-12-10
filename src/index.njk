@@ -21,16 +21,17 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
 </section>
 {% include "trusted.njk" %}
 
-{%- set proof = looks.items | bySrc("/images/green-sweater-bag.jpg") %}
+{%- set proof = looks.items | bySrc("/images/green-sweater-close.jpg") %}
+{%- set proofCredit = looks.items | bySrc("/images/green-sweater-bag.jpg") %}{# same outfit, so the same credits #}
 <section class="philosophy">
   <div class="wrap philo">
     <h2 class="statement">{{ copy.philosophy.title }}</h2>
     <div class="philo-body">
       {% for para in copy.philosophy.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
     </div>
-    {%- if proof %}{% set pp = proof.credit | creditPairs %}
+    {%- if proof %}{% set pp = (proof.credit or proofCredit.credit) | creditPairs %}
     <figure class="philo-photo">
-      {% pic proof.src, "Halie in a green knit, opening a cream Gucci bag", "(min-width: 900px) 30vw, 70vw" %}
+      {% pic proof.src, "Halie in a green knit, tortoiseshell sunglasses and gold jewelry", "(min-width: 900px) 30vw, 70vw" %}
       {% if pp.length %}<figcaption><p class="credit-line">{{ pp | creditLine }}</p></figcaption>{% endif %}
     </figure>
     {%- endif %}
