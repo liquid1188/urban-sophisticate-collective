@@ -75,11 +75,20 @@
    "note": ""
   },
   {
-   "src": "/images/tweed-mirror.jpg",
-   "alt": "Tweed blazer, white shirt, camel trousers, Marc Jacobs tote",
-   "credit": "Blazer Banana Republic · Bag Marc Jacobs",
-   "w": 1206,
-   "h": 1500,
+   "src": "/images/blazer-stride.jpg",
+   "alt": "Navy double-breasted blazer, cream trousers, loafers, and a black Hermès bag, mid-stride",
+   "credit": "From the January 2025 branding shoot. Blazer Banana Republic · Shirt Target · Tie Chanel · Bag Hermès · Shoes Gucci · Sunglasses Gucci",
+   "w": 1536,
+   "h": 2304,
+   "story": "tailoring",
+   "note": ""
+  },
+  {
+   "src": "/images/blazer-aviators-close.jpg",
+   "alt": "Close portrait in gold aviators, hands at the lapels of a navy blazer",
+   "credit": "From the January 2025 branding shoot. Blazer Banana Republic · Shirt Target · Tie Chanel · Jewelry Van Cleef & Arpels · Sunglasses Gucci",
+   "w": 1536,
+   "h": 2304,
    "story": "tailoring",
    "note": ""
   },
@@ -190,6 +199,15 @@
    "h": 1502,
    "story": "city",
    "note": "An evening in the neighborhood"
+  },
+  {
+   "src": "/images/tweed-mirror.jpg",
+   "alt": "Tweed blazer, white shirt, camel trousers, Marc Jacobs tote",
+   "credit": "Blazer Banana Republic · Bag Marc Jacobs",
+   "w": 1206,
+   "h": 1500,
+   "story": "city",
+   "note": ""
   },
   {
    "src": "/images/black-coat-steps.jpg",
