@@ -1,5 +1,14 @@
 {% if testimonials.testimonials.length %}
-<section class="band words">
+{%- if oneQuote %}{% set t = testimonials.testimonials[0] %}
+<section class="band words one">
+  <div class="wrap">
+    <h2>Client words</h2>
+    <blockquote class="one-quote"><p>“{{ t.quote }}”</p><cite>{{ t.name }}{% if t.detail %}, {{ t.detail }}{% endif %}</cite></blockquote>
+    <p class="one-more"><a class="textlink" href="/clients/#words">More client words</a></p>
+  </div>
+</section>
+{%- else %}
+<section class="band words" id="words">
   <div class="wrap">
     <h2>Client words</h2>
     <div class="quotes">
@@ -9,4 +18,5 @@
     </div>
   </div>
 </section>
+{%- endif %}
 {% endif %}

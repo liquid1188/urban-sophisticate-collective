@@ -38,20 +38,18 @@ description: "Personal styling and wardrobe consulting in Cincinnati by Halie Ni
   </div>
 </section>
 
-{% include "testimonials.njk" %}
+{% set oneQuote = true %}{% include "testimonials.njk" %}
 
 <section class="band paper services-home" id="services">
   <div class="wrap svc">
     <div class="svc-head">
       <h2>{{ copy.servicesPreview.title }}</h2>
       {% for para in copy.servicesPreview.intro.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
-      <a class="btn ghost" href="/services/">{{ copy.servicesPreview.button }}</a>
+      <p class="actions"><a class="btn" href="/contact/">{{ copy.hero.primary }}</a><a class="btn ghost" href="/services/">{{ copy.servicesPreview.button }}</a></p>
     </div>
-    <ul class="svc-list">
-    {%- for p in copy.servicesPreview.items %}
-      <li><div><h3>{{ p.name }}</h3><p>{{ p.text }}</p></div></li>
-    {%- endfor %}
-    </ul>
+    <p class="svc-line">
+    {%- for p in copy.servicesPreview.items %}<a href="/services/">{{ p.name }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor -%}
+    </p>
   </div>
 </section>
 

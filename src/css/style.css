@@ -724,3 +724,19 @@ figcaption .credit-line { margin-top: .6rem; }
   .latest-photo { order: 0; } .latest-photo img { aspect-ratio: 1; }
   .latest-go { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; }
 }
+
+/* Home: one client quote, centered; the services run as a single line of names beside the call to act */
+.words.one { text-align: center; }
+.one-quote { max-width: 46rem; margin: 0 auto; font-family: var(--display); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.3; }
+.one-quote p { margin: 0; }
+.one-quote cite { display: block; margin-top: 1.2rem; font: 600 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.one-quote cite::before { content: "\2014\00a0"; color: var(--gold); }
+.one-more { margin: 1.6rem 0 0; }
+.services-home .svc { align-items: center; }
+.svc-line { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.22; text-wrap: balance; }
+.svc-line a { color: inherit; text-decoration: none; }
+.svc-line a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.svc-line span { color: var(--gold); font-style: normal; }
+.services-home .actions { margin-top: 1.2rem; }
+.words.one .one-more { text-align: center; max-width: none; margin: 1.6rem auto 0; }
+@media (min-width: 600px) { .svc-line a { display: block; } .svc-line span { display: none; } .svc-line { line-height: 1.3; } }
