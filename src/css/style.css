@@ -600,3 +600,7 @@ figcaption .credit-line { margin-top: .6rem; }
   .entry figure { max-width: 78%; }
   .entry:nth-child(even):not(.plain) .entry-text { justify-self: start; }
 }
+
+/* Halie page: one portrait, with the whole biography beside it */
+.profile-top { align-items: center; }
+@media (min-width: 901px) { .profile-lead { position: sticky; top: 6rem; align-self: start; } }
