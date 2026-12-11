@@ -123,7 +123,7 @@ export default function (eleventyConfig) {
   // only real entries: a name that is not the "Logo here" placeholder, or an uploaded logo
   eleventyConfig.addFilter("realLogos", (items) => (items || []).filter((t) => t.logo || (t.name && t.name.trim().toLowerCase() !== "logo here")));
   eleventyConfig.addFilter("confirmed", (items) => (items || []).filter((p) => p.status !== "proposed"));
-  eleventyConfig.addFilter("live", (items) => (items || []).filter((r) => r.src));
+  eleventyConfig.addFilter("live", (items) => (items || []).filter((r) => r.src && !r.placeholder));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   return { dir: { input: "src", includes: "_includes", output: "_site" } };
 }
